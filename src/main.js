@@ -19,59 +19,106 @@ const classicSugar = {
   name: 'Classic Sugar Donut',
   price: 39,
   rating: 4,
-  image: '',
+  category: 'Tradionell',
+  image: 'public/images/sugar.png',
 };
 const vanillaGlazed = {
   name: 'Vanilla Glazed Donut',
   price: 45,
   rating: 5,
-  image: '',
+  category: 'Glaserad',
+  image: 'public/images/vanilla.png',
 };
-const chocDeluxe = {
-  name: 'Chocolate Donut Deluxe',
+const joyDonut = {
+  name: 'Joy Donut',
   price: 59,
   rating: 4,
-  image: '',
+  category: 'Glasserad',
+  image: 'public/images/joy_donut.jpg',
 };
 const cinnamonSugar = {
   name: 'Cinnamon Sugar Donut',
   price: 42,
   rating: 4,
-  image: '',
+  category: 'Tradionell',
+  image: 'public/images/cinnamon.png',
 };
 const raspberryFilled = {
   name: 'Raspberry Filled Donut',
   price: 55,
   rating: 4,
-  image: '',
+  category: 'Fylld',
+  image: 'public/images/raspberry.jpg',
 };
 const lemonGlazed = {
   name: 'Lemon Glazed Donut',
   price: 49,
   rating: 3,
-  image: '',
+  category: 'Glaserad',
+  image: 'public/images/lemon.jpg',
 };
 const saltedCaramel = {
   name: 'Salted Caramel Donut',
   price: 59,
   rating: 5,
-  image: '',
+  category: 'Glaserad',
+  image: 'public/images/salted_caramel.jpg',
 };
-const vanillaCustard = {
-  name: 'Vanilla Custard Donut',
+const happyDonut = {
+  name: 'Happy Donut',
   price: 55,
   rating: 4,
-  image: '',
+  category: 'Glaserad',
+  image: 'public/images/happy.jpg',
 };
 const chocSprinkle = {
   name: 'Chocolate Sprinkle Donut',
   price: 49,
   rating: 4,
-  image: '',
+  category: 'Glaserad',
+  image: 'public/images/choc_sprinkle.png',
 };
 const plainRing = {
   name: 'Plain Ring Donut',
   price: 35,
   rating: 3,
-  image: '',
+  category: 'Tradionell',
+  image: 'public/images/plain.png',
 };
+
+const donutProducts = [
+  classicSugar,
+  vanillaGlazed,
+  joyDonut,
+  cinnamonSugar,
+  raspberryFilled,
+  lemonGlazed,
+  saltedCaramel,
+  happyDonut,
+  chocSprinkle,
+  plainRing
+];
+
+const products = document. querySelector('#product-list');
+
+for (let i = 0; i < donutProducts.length; i++) {
+
+console.log(donutProducts[i].name);
+const currentProduct = donutProducts[i];
+
+products.innerHTML += `
+  <div class="product-card">
+    <img src="${currentProduct.image}" alt="${currentProduct.name}" />
+    <h2>${currentProduct.name}</h2>
+    <p>Pris: ${currentProduct.price} kr</p>
+    <p>Betyg: ${'⭐'.repeat(currentProduct.rating)}</p>
+    <button>Lägg i kundvagn</button>
+  </div>
+`;
+
+
+}
+
+
+
+
