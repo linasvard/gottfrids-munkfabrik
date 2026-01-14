@@ -21,3 +21,31 @@ button {
   border: 1px solid black;
   cursor: pointer;
 }
+#product-list {
+  display: grid;
+  grid-template-columns: 1, 1fr;
+  gap: 20px;
+  padding: 16px;
+}
+
+.product-card {
+  background-color: white;
+  border-radius: 16px;
+  border: 2px solid rgb(199, 199, 199);
+  padding: 10px;
+  text-align: center;
+}
+
+@media (min-width: 800px) {
+  #product-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+} 
+
+@media (min-width: 1200px) {
+  #product-list {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
