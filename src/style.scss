@@ -1,0 +1,23 @@
+// Montserrat font styles
+// <weight>: Use a value from 100 to 900
+// <uniquifier>: Use a unique and descriptive class name
+/* .montserrat-<uniquifier> {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+*/
+
+body {
+  background-color: rgb(255, 254, 246);
+  font-family: "Montserrat", sans-serif;
+ 
+}
+
+button {
+  font-family: "Montserrat", sans-serif;
+  border-radius: 8px;
+  border: 1px solid black;
+  cursor: pointer;
+}
