@@ -1,8 +1,14 @@
 import './style.css';
 
-const clickMeBtn = document.querySelector('#clickMe');
-clickMeBtn.addEventListener('click', helloWorld);
+/* Skapa produkternas behållare. 
 
-function helloWorld() {
-  alert('Hej Världen!');
-}
+- Bild på produkt
+- Namn på produkt
+- Pris
+- Rating 1-5
+- Knapp "Lägg i kundvagn"
+
+* 
+
+*/
+
