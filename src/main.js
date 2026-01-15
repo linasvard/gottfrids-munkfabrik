@@ -99,7 +99,11 @@ const donutProducts = [
   plainRing
 ];
 
-const products = document. querySelector('#product-list');
+// Filtrering av produkter baserat på kategori //
+
+
+
+const products = document. querySelector('#productList');
 
 for (let i = 0; i < donutProducts.length; i++) {
 
@@ -107,7 +111,7 @@ console.log(donutProducts[i].name);
 const currentProduct = donutProducts[i];
 
 products.innerHTML += `
-  <div class="product-card">
+  <div class="productCard">
     <img src="${currentProduct.image}" alt="${currentProduct.name}" />
     <h2>${currentProduct.name}</h2>
     <p>Pris: ${currentProduct.price} kr</p>
