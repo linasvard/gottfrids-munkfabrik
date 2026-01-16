@@ -101,7 +101,7 @@ const donutProducts = [
 
 /* 
 
-Får inte till min filtrering av produkter baserat på kategori. 
+❗ Får inte till min filtrering av produkter baserat på kategori. 
 Jenni, kan du se vad jag gör för fel?
 
 
