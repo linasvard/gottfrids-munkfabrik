@@ -99,7 +99,16 @@ const donutProducts = [
   plainRing
 ];
 
+/* 
+
+Får inte till min filtrering av produkter baserat på kategori. 
+Jenni, kan du se vad jag gör för fel?
+
+
+*/
+
 let filteredDonuts = Array.from(donutProducts);
+const products = document.querySelector('#productList');
 
 // Filtrering av produkter baserat på kategori //
 
@@ -113,12 +122,33 @@ filterGlazedBtn.addEventListener('click', filterByGlazed);
 filterFilledBtn.addEventListener('click', filterByFilled);
 filterAllBtn.addEventListener('click', filterAll);
 
-function filterByTraditional() {
-const filteredDonuts = donutProducts.filter((product) => product.category === 'Tradionell');
-console.log(filteredDonuts);
+function filterAll() {
+  filteredDonuts = Array.from(donutProducts);
+  printProducts();
   
-  const products = document. querySelector('#productList');
+}
 
+function filterByGlazed() {
+  const filteredDonuts = donutProducts.filter((product) => product.category === 'Glaserad');
+  printProducts();
+  
+}
+function filterByFilled() {
+  const filteredDonuts = donutProducts.filter((product) => product.category === 'Fylld');
+  printProducts();
+  
+}
+
+function filterByTraditional() {
+  const filteredDonuts = donutProducts.filter((product) => product.category === 'Tradionell');
+  printProducts();
+  console.log(filteredDonuts);
+}
+
+
+
+function printProducts() {
+  
   products.innerHTML = '';
   for (let i = 0; i < filteredDonuts.length; i++) {
     const currentProduct = filteredDonuts[i];
@@ -142,7 +172,7 @@ console.log(filteredDonuts);
 
 
 
-
+printProducts();
 
 
 
