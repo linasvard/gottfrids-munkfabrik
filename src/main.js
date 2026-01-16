@@ -99,29 +99,49 @@ const donutProducts = [
   plainRing
 ];
 
+let filteredDonuts = Array.from(donutProducts);
+
 // Filtrering av produkter baserat på kategori //
 
+const filterTraditionalBtn = document.querySelector('#filterTraditionalBtn');
+const filterGlazedBtn = document.querySelector('#filterGlazedBtn');
+const filterFilledBtn = document.querySelector('#filterFilledBtn'); 
+const filterAllBtn = document.querySelector('#filterAllBtn');
+
+filterTraditionalBtn.addEventListener('click', filterByTraditional);
+filterGlazedBtn.addEventListener('click', filterByGlazed);
+filterFilledBtn.addEventListener('click', filterByFilled);
+filterAllBtn.addEventListener('click', filterAll);
+
+function filterByTraditional() {
+const filteredDonuts = donutProducts.filter((product) => product.category === 'Tradionell');
+console.log(filteredDonuts);
+  
+  const products = document. querySelector('#productList');
+
+  products.innerHTML = '';
+  for (let i = 0; i < filteredDonuts.length; i++) {
+    const currentProduct = filteredDonuts[i];
+
+    const html = `
+      <div class="productCard">
+        <img src="${currentProduct.image}" alt="${currentProduct.name}" />
+        <h2>${currentProduct.name}</h2>
+        <p>Pris: ${currentProduct.price} kr</p>
+        <p>Betyg: ${'⭐'.repeat(currentProduct.rating)}</p>
+        <button id="addToCartBtn">Lägg i kundvagn</button>
+      </div>
+    `;
+    
+    products.innerHTML += html;
 
 
-const products = document. querySelector('#productList');
-
-for (let i = 0; i < donutProducts.length; i++) {
-
-console.log(donutProducts[i].name);
-const currentProduct = donutProducts[i];
-
-products.innerHTML += `
-  <div class="productCard">
-    <img src="${currentProduct.image}" alt="${currentProduct.name}" />
-    <h2>${currentProduct.name}</h2>
-    <p>Pris: ${currentProduct.price} kr</p>
-    <p>Betyg: ${'⭐'.repeat(currentProduct.rating)}</p>
-    <button>Lägg i kundvagn</button>
-  </div>
-`;
-
+  }
 
 }
+
+
+
 
 
 
