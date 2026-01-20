@@ -20,70 +20,70 @@ const classicSugar = {
   price: 39,
   rating: 4,
   category: 'Tradionell',
-  image: 'public/images/sugar.png',
+  image: './images/sugar.png',
 };
 const vanillaGlazed = {
   name: 'Vanilla Glazed Donut',
   price: 45,
   rating: 5,
   category: 'Glaserad',
-  image: 'public/images/vanilla.png',
+  image: './images/vanilla.png',
 };
 const joyDonut = {
   name: 'Joy Donut',
   price: 59,
   rating: 4,
   category: 'Glasserad',
-  image: 'public/images/joy_donut.jpg',
+  image: './images/joy_donut.jpg',
 };
 const cinnamonSugar = {
   name: 'Cinnamon Sugar Donut',
   price: 42,
   rating: 4,
   category: 'Tradionell',
-  image: 'public/images/cinnamon.png',
+  image: './images/cinnamon.png',
 };
 const raspberryFilled = {
   name: 'Raspberry Filled Donut',
   price: 55,
   rating: 4,
   category: 'Fylld',
-  image: 'public/images/raspberry.jpg',
+  image: './images/raspberry.jpg',
 };
 const lemonGlazed = {
   name: 'Lemon Glazed Donut',
   price: 49,
   rating: 3,
   category: 'Glaserad',
-  image: 'public/images/lemon.jpg',
+  image: './images/lemon.jpg',
 };
 const saltedCaramel = {
   name: 'Salted Caramel Donut',
   price: 59,
   rating: 5,
   category: 'Glaserad',
-  image: 'public/images/salted_caramel.jpg',
+  image: './images/salted_caramel.jpg',
 };
 const happyDonut = {
   name: 'Happy Donut',
   price: 55,
   rating: 4,
   category: 'Glaserad',
-  image: 'public/images/happy.jpg',
+  image: './images/happy.jpg',
 };
 const chocSprinkle = {
   name: 'Chocolate Sprinkle Donut',
   price: 49,
   rating: 4,
   category: 'Glaserad',
-  image: 'public/images/choc_sprinkle.png',
+  image: './images/choc_sprinkle.png',
 };
 const plainRing = {
   name: 'Plain Ring Donut',
   price: 35,
   rating: 3,
   category: 'Tradionell',
-  image: 'public/images/plain.png',
+  image: './images/plain.png',
 };
 
 const donutProducts = [
@@ -158,13 +158,13 @@ function printProducts() {
         <img src="${currentProduct.image}" alt="${currentProduct.name}" />
         <h2>${currentProduct.name}</h2>
         <p>Pris: ${currentProduct.price} kr</p>
-        <p>Betyg: ${'⭐'.repeat(currentProduct.rating)}</p>
+        <p>Betyg: ${'★'.repeat(currentProduct.rating)}</p>
         <button id="addToCartBtn">Lägg i kundvagn</button>
       </div>
     `;
     
     products.innerHTML += html;
-
+                         
 
   }
 
