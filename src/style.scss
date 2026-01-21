@@ -50,12 +50,12 @@ main {
 button {
   font-family: "Montserrat", sans-serif;
   border-radius: 8px;
-  color: rgb(0, 0, 0);
+  color: rgb(255, 65, 103);
   border: 1px solid rgb(255, 65, 103);
   background-color: rgb(255, 229, 229);
   cursor: pointer;
   padding: 5px 10px;
-  font-weight: 500;
+  font-weight: 600;
   
 }
 #productList {
@@ -73,11 +73,17 @@ button {
   text-align: center;
 }
 
+.ratingStars {
+  color: rgb(255, 165, 0);
+  font-size: 18px;
+}
+
 .addToCartBtn {
   background-color: rgb(255, 65, 103);
   color: white;
   text-transform: uppercase;
   font-weight: bold;
+  padding: 8px 15px;
 }
 
 .addToCartBtn img {
@@ -86,6 +92,8 @@ button {
   vertical-align: middle;
   margin-right: 8px;
 }
+
+
 
 @media (min-width: 800px) {
   #productList {

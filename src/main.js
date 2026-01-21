@@ -152,7 +152,7 @@ function printProducts() {
         <img src="${currentProduct.image}" alt="${currentProduct.name}" />
         <h2>${currentProduct.name}</h2>
         <p>Pris: ${currentProduct.price} kr</p>
-        <p>Betyg: ${'★'.repeat(currentProduct.rating)}</p>
+        <p>Betyg: <span class="ratingStars">${'★'.repeat(currentProduct.rating)}</span></p>
         <button class="addToCartBtn"><img src="./images/cart.png" alt="Lägg i kundvagn"> Lägg i kundvagn</button>
       </div>
     `;
@@ -168,5 +168,16 @@ function printProducts() {
 
 printProducts();
 
+// Sortering av produkter //
 
+
+/* Sortering av produkter baserat på pris, betyg och namn //
+- om man trycker på lägst till högst pris, ska produkterna sorteras i stigande ordning
+- om du trycker a-z, ska produkterna sorteras i alfabetisk ordning
+- om du trycker på högst till lägst betyg, ska produkterna sorteras i fallande ordning
+- du ska kunna kombinera sortering och filtrering
+- för att rensa sortering, skapa en knapp som återställer filteredDonuts till original arrayen donutProducts och anropa printProducts()
+
+
+*/
 
