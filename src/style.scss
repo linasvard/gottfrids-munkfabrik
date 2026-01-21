@@ -9,17 +9,55 @@
 }
 */
 
+
+
 body {
   background-color: rgb(255, 229, 229);
   font-family: "Montserrat", sans-serif;
-  max-width: 1224px;
-  margin: 0 auto;
-  padding: 20px;
+  margin: 0;
   color: rgb(29, 29, 29);
  
 }
 
+.mainNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 
+}
+
+#menuBtn, #cartBtn {
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  
+}
+
+main {
+  max-width: 1224px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  
+  margin: 0 auto;
+}
+nav {
+  background-color: rgb(255, 65, 103);
+  margin: 0;
+  padding: 20px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 24px;
+  
+}
 
 .filterAndSortContainer {
   
