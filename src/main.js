@@ -19,7 +19,7 @@ const classicSugar = {
   name: 'Classic Sugar Donut',
   price: 39,
   rating: 4,
-  category: 'Tradionell',
+  category: 'Traditionell',
   image: './images/sugar.png',
 };
 const vanillaGlazed = {
@@ -33,14 +33,14 @@ const joyDonut = {
   name: 'Joy Donut',
   price: 59,
   rating: 4,
-  category: 'Glasserad',
+  category: 'Glaserad',
   image: './images/joy_donut.jpg',
 };
 const cinnamonSugar = {
   name: 'Cinnamon Sugar Donut',
   price: 42,
   rating: 4,
-  category: 'Tradionell',
+  category: 'Traditionell',
   image: './images/cinnamon.png',
 };
 const raspberryFilled = {
@@ -82,7 +82,7 @@ const plainRing = {
   name: 'Plain Ring Donut',
   price: 35,
   rating: 3,
-  category: 'Tradionell',
+  category: 'Traditionell',
   image: './images/plain.png',
 };
 
@@ -136,6 +136,8 @@ sortRatingLowToHighBtn.addEventListener('click', sortByRatingLowToHigh);
 sortCategoryAZBtn.addEventListener('click', sortByCategoryAZ);
 sortCategoryZABtn.addEventListener('click', sortByCategoryZA);
 
+
+
 // Sorterings funktioner //
 
 /* Sortera namn */
@@ -186,6 +188,20 @@ function sortByCategoryZA() {
   printProducts();
 }
 
+// Återställ sortering //
+
+const resetSortBtn = document.querySelector('#resetSortBtn');
+resetSortBtn.addEventListener('click', resetSorting);
+
+function resetSorting() {
+  filteredDonuts = Array.from(donutProducts);
+  printProducts();
+  const sortRadios = document.querySelectorAll('#sortSection input[name="sort"]');
+  sortRadios.forEach((radio) => {
+    radio.checked = false;
+  });
+}
+
 
 // Filter funktioner //
 
@@ -198,17 +214,28 @@ function filterAll() {
 function filterByGlazed() {
   filteredDonuts = donutProducts.filter((product) => product.category === 'Glaserad');
   printProducts();
-  
+  const sortRadios = document.querySelectorAll('#sortSection input[name="sort"]');
+  sortRadios.forEach((radio) => {
+    radio.checked = false;
+  });
 }
 function filterByFilled() {
   filteredDonuts = donutProducts.filter((product) => product.category === 'Fylld');
   printProducts();
-  
+  const sortRadios = document.querySelectorAll('#sortSection input[name="sort"]');
+  sortRadios.forEach((radio) => {
+    radio.checked = false;
+  });
 }
 
 function filterByTraditional() {
-  filteredDonuts = donutProducts.filter((product) => product.category === 'Tradionell');
+  filteredDonuts = donutProducts.filter((product) => product.category === 'Traditionell');
   printProducts();
+  
+  const sortRadios = document.querySelectorAll('#sortSection input[name="sort"]');
+  sortRadios.forEach((radio) => {
+    radio.checked = false;
+  });
   console.log(filteredDonuts);
 }
 
@@ -224,7 +251,8 @@ function printProducts() {
       <div class="productCard">
         <img src="${currentProduct.image}" alt="${currentProduct.name}" />
         <h2>${currentProduct.name}</h2>
-        <p>Pris: ${currentProduct.price} kr</p>
+        <p><span class="categoryText">${currentProduct.category}</span></p>
+        <p><span class="priceText">${currentProduct.price} SEK</span></p>
         <p>Betyg: <span class="ratingStars">${'★'.repeat(currentProduct.rating)}</span></p>
         <button class="addToCartBtn"><img src="./images/cart.png" alt="Lägg i kundvagn"> Lägg i kundvagn</button>
       </div>
