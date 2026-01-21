@@ -15,6 +15,15 @@
   </head>
   <body>
     <header>
+      <nav class ="mainNav">
+        <ul>
+          <li><a href="#">Hem</a></li>
+          <li><a href="#">Produkter</a></li>
+          <li><a href="#">Om oss</a></li>
+          <li><a href="#">Kontakt</a></li>
+        </ul>
+        <button id="cartBtn"><img src="./images/cart.png" alt="Kundvagn ikon"> Kundvagn (<span id="cartItemCount">0</span>)</button>
+      </nav>
       <h1>Gottfrids munkfabrik</h1>
     </header>
 
@@ -33,7 +42,7 @@
       <div class="filterAndSortContainer">
         <section id="filterSection">
           
-          <h3> <img src = "./images/filter.png" alt="Filtrera produkterna baserat på kategorier" id="filterIcon">Filtrera:</h3>
+          <h3> <img src = "./images/filter.png" alt="Filtrera produkterna baserat på kategorier" id="filterIcon">Filtrera</h3>
           <radio-group>
             <input type="radio" name="filter" id="filterAllBtn" checked>
             <label for="filterAll">Alla</label> 
@@ -53,6 +62,19 @@
         <section id="sortSection">
         
           <h3><img src = "./images/sort.png" alt="Sortera produkterna" id="sortIcon">Sortera på</h3>
+          
+          <!-------Sortera på NAMN-------->
+
+          <div class="radioGroup">
+            <span class="sortHeading">Namn:
+            </span>
+            <input type="radio" name="sort" id="sortNameAZBtn">
+            <label for="sortNameAZ">A-Z</label>  
+
+            <input type="radio" name="sort" id="sortNameZABtn">
+            <label for="sortNameZA">Z-A</label>
+          </div>
+          
           
           <!-------Sortera på PRIS-------->
           
@@ -78,17 +100,7 @@
             <label for="sortReviewHighToLow">↓ Högst till lägst</label>
           </div>
 
-          <!-------Sortera på NAMN-------->
-
-          <div class="radioGroup">
-            <span class="sortHeading">Namn:
-            </span>
-            <input type="radio" name="sort" id="sortNameAZBtn">
-            <label for="sortNameAZ">A-Z</label>  
-
-            <input type="radio" name="sort" id="sortNameZABtn">
-            <label for="sortNameZA">Z-A</label>
-          </div>
+    
 
           <!-------Sortera på KATEGORI-------->
 
@@ -106,10 +118,11 @@
 
         </section>
       </div>  
+      
       <section id="productList">
         <!-- Products will be rendered here -->
       </section>
-      <button id="clickMe">Klicka på mig</button>
+      
     </main>
     
     <footer>

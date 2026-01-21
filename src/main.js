@@ -116,6 +116,30 @@ filterGlazedBtn.addEventListener('click', filterByGlazed);
 filterFilledBtn.addEventListener('click', filterByFilled);
 filterAllBtn.addEventListener('click', filterAll);
 
+// Sortering av produkter baserat på pris, betyg, kategori och namn //
+
+const sortNameAZBtn = document.querySelector('#sortNameAZBtn');
+const sortNameZABtn = document.querySelector('#sortNameZABtn');
+const sortPriceLowHighBtn = document.querySelector('#sortPriceLowHighBtn');
+const sortPriceHighLowBtn = document.querySelector('#sortPriceHighLowBtn');
+const sortRatingHighLowBtn = document.querySelector('#sortRatingHighLowBtn');
+const sortRatingLowHighBtn = document.querySelector('#sortRatingLowHighBtn');
+const sortCategoryAZBtn = document.querySelector('#sortCategoryAZBtn');
+const sortCategoryZABtn = document.querySelector('#sortCategoryZABtn');
+
+sortNameAZBtn.addEventListener('click', sortByNameAZ);
+sortNameZABtn.addEventListener('click', sortByNameZA);
+
+function sortByNameAZ() {
+  filteredDonuts.sort((a, b) => a.name.localeCompare(b.name));
+  printProducts();
+}
+
+function sortByNameZA() {
+  filteredDonuts.sort((a, b) => b.name.localeCompare(a.name));
+  printProducts();
+}
+
 function filterAll() {
   filteredDonuts = Array.from(donutProducts);
   printProducts();
