@@ -120,15 +120,25 @@ filterAllBtn.addEventListener('click', filterAll);
 
 const sortNameAZBtn = document.querySelector('#sortNameAZBtn');
 const sortNameZABtn = document.querySelector('#sortNameZABtn');
-const sortPriceLowHighBtn = document.querySelector('#sortPriceLowHighBtn');
-const sortPriceHighLowBtn = document.querySelector('#sortPriceHighLowBtn');
-const sortRatingHighLowBtn = document.querySelector('#sortRatingHighLowBtn');
-const sortRatingLowHighBtn = document.querySelector('#sortRatingLowHighBtn');
+const sortPriceLowToHighBtn = document.querySelector('#sortPriceLowToHighBtn');
+const sortPriceHighToLowBtn = document.querySelector('#sortPriceHighToLowBtn');
+const sortRatingHighToLowBtn = document.querySelector('#sortRatingHighToLowBtn');
+const sortRatingLowToHighBtn = document.querySelector('#sortRatingLowToHighBtn');
 const sortCategoryAZBtn = document.querySelector('#sortCategoryAZBtn');
 const sortCategoryZABtn = document.querySelector('#sortCategoryZABtn');
 
 sortNameAZBtn.addEventListener('click', sortByNameAZ);
 sortNameZABtn.addEventListener('click', sortByNameZA);
+sortPriceLowToHighBtn.addEventListener('click', sortByPriceLowToHigh);
+sortPriceHighToLowBtn.addEventListener('click', sortByPriceHighToLow);
+sortRatingHighToLowBtn.addEventListener('click', sortByRatingHighToLow);
+sortRatingLowToHighBtn.addEventListener('click', sortByRatingLowToHigh);
+sortCategoryAZBtn.addEventListener('click', sortByCategoryAZ);
+sortCategoryZABtn.addEventListener('click', sortByCategoryZA);
+
+// Sorterings funktioner //
+
+/* Sortera namn */
 
 function sortByNameAZ() {
   filteredDonuts.sort((a, b) => a.name.localeCompare(b.name));
@@ -139,6 +149,45 @@ function sortByNameZA() {
   filteredDonuts.sort((a, b) => b.name.localeCompare(a.name));
   printProducts();
 }
+
+/* Sortera pris */
+
+function sortByPriceLowToHigh() {
+  filteredDonuts.sort((a, b) => a.price - b.price);
+  printProducts();
+}
+
+function sortByPriceHighToLow() {
+  filteredDonuts.sort((a, b) => b.price - a.price);
+  printProducts();
+}
+
+/* Sortera betyg */
+
+function sortByRatingHighToLow() {
+  filteredDonuts.sort((a, b) => b.rating - a.rating);
+  printProducts();
+}
+
+function sortByRatingLowToHigh() {
+  filteredDonuts.sort((a, b) => a.rating - b.rating);
+  printProducts();
+}
+
+/* Sortera kategori */
+
+function sortByCategoryAZ() {
+  filteredDonuts.sort((a, b) => a.category.localeCompare(b.category));
+  printProducts();
+}
+
+function sortByCategoryZA() {
+  filteredDonuts.sort((a, b) => b.category.localeCompare(a.category));
+  printProducts();
+}
+
+
+// Filter funktioner //
 
 function filterAll() {
   filteredDonuts = Array.from(donutProducts);
