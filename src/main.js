@@ -99,13 +99,7 @@ const donutProducts = [
   plainRing
 ];
 
-/* 
 
-❗ Får inte till min filtrering av produkter baserat på kategori. 
-Jenni, kan du se vad jag gör för fel?
-
-
-*/
 
 let filteredDonuts = Array.from(donutProducts);
 const products = document.querySelector('#productList');
@@ -129,18 +123,18 @@ function filterAll() {
 }
 
 function filterByGlazed() {
-  const filteredDonuts = donutProducts.filter((product) => product.category === 'Glaserad');
+  filteredDonuts = donutProducts.filter((product) => product.category === 'Glaserad');
   printProducts();
   
 }
 function filterByFilled() {
-  const filteredDonuts = donutProducts.filter((product) => product.category === 'Fylld');
+  filteredDonuts = donutProducts.filter((product) => product.category === 'Fylld');
   printProducts();
   
 }
 
 function filterByTraditional() {
-  const filteredDonuts = donutProducts.filter((product) => product.category === 'Tradionell');
+  filteredDonuts = donutProducts.filter((product) => product.category === 'Tradionell');
   printProducts();
   console.log(filteredDonuts);
 }
@@ -159,7 +153,7 @@ function printProducts() {
         <h2>${currentProduct.name}</h2>
         <p>Pris: ${currentProduct.price} kr</p>
         <p>Betyg: ${'★'.repeat(currentProduct.rating)}</p>
-        <button id="addToCartBtn">Lägg i kundvagn</button>
+        <button class="addToCartBtn"><img src="./images/cart.png" alt="Lägg i kundvagn"> Lägg i kundvagn</button>
       </div>
     `;
     

@@ -10,7 +10,7 @@
 */
 
 body {
-  background-color: rgb(255, 254, 246);
+  background-color: rgb(255, 229, 229);
   font-family: "Montserrat", sans-serif;
   max-width: 1224px;
   margin: 0 auto;
@@ -22,12 +22,24 @@ main {
 
 } 
 
-.filterAndSection {
-  margin: 0 auto 24px auto;
+.filterAndSortContainer {
+  
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin: 24px auto 24px auto;
   padding: 16px;
-  border: 2px solid black;
+  border: 2px solid rgb(255, 65, 103);
   border-radius: 8px;
   background-color: white;
+}
+
+.filterAndSortContainer h3 {
+  margin: 5px 0;
+}
+
+.radioGroup {
+  margin: 8px 0;
 }
 
 .sortHeading {
@@ -38,26 +50,45 @@ main {
 button {
   font-family: "Montserrat", sans-serif;
   border-radius: 8px;
-  border: 1px solid black;
+  color: rgb(0, 0, 0);
+  border: 1px solid rgb(255, 65, 103);
+  background-color: rgb(255, 229, 229);
   cursor: pointer;
+  padding: 5px 10px;
+  font-weight: 500;
+  
 }
 #productList {
   display: grid;
-  grid-template-columns: 1, 1fr;
+  grid-template-columns: 1fr;
   gap: 20px;
-  padding: 16px;
+  
 }
 
 .productCard {
   background-color: white;
   border-radius: 16px;
-  border: 2px solid rgb(199, 199, 199);
-  padding: 10px;
+  border: 2px solid rgb(255, 65, 103);
+  padding: 16px;
   text-align: center;
 }
 
+.addToCartBtn {
+  background-color: rgb(255, 65, 103);
+  color: white;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.addToCartBtn img {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
 @media (min-width: 800px) {
-  #product-list {
+  #productList {
     grid-template-columns: repeat(2, 1fr);
   }
 } 
@@ -65,7 +96,12 @@ button {
 @media (min-width: 1200px) {
   #productList {
     grid-template-columns: repeat(3, 1fr);
-    max-width: 1200px;
+    
     margin: 0 auto;
+  }
+
+  .filterAndSortContainer {
+    grid-template-columns: 1fr 1fr;
+    margin: 24 auto 24px auto;
   }
 }
