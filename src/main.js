@@ -163,10 +163,13 @@ function filterByTraditional() {
 function printProducts() {
   
   products.innerHTML = '';
+
+  let html = '';
+
   for (let i = 0; i < filteredDonuts.length; i++) {
     const currentProduct = filteredDonuts[i];
 
-    const html = `
+    html += `
       <div class="productCard">
         <img src="${currentProduct.image}" alt="${currentProduct.name}" />
         <h2>${currentProduct.name}</h2>
@@ -176,14 +179,21 @@ function printProducts() {
         <button class="addToCartBtn"><img src="./images/cart.png" alt="Lägg i kundvagn"> Lägg i kundvagn</button>
       </div>
     `;
-    
-    products.innerHTML += html;
-                         
-
+  
+                        
   }
 
-}
+  products.innerHTML = html;
 
+  const addToCartBtns = document.querySelectorAll('.addToCartBtn');
+  addToCartBtns.forEach((btn) => {
+    btn.addEventListener('click', addProductToCart);
+    });
+  
+}
+function addProductToCart() {
+  alert('Produkten har lagts till i kundvagnen!');
+}
 
 
 printProducts();

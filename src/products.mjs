@@ -1,11 +1,13 @@
 // Alla produkter //
 
 const classicSugar = {
+        
   name: 'Classic Sugar Donut',
   price: 39,
   rating: 4,
   category: 'Traditionell',
   image: './images/sugar.png',
+  id: 1,
 };
 const vanillaGlazed = {
   name: 'Vanilla Glazed Donut',
@@ -13,6 +15,7 @@ const vanillaGlazed = {
   rating: 5,
   category: 'Glaserad',
   image: './images/vanilla.png',
+  id: 2,
 };
 const joyDonut = {
   name: 'Joy Donut',
@@ -20,6 +23,7 @@ const joyDonut = {
   rating: 4,
   category: 'Glaserad',
   image: './images/joy_donut.jpg',
+  id: 3,
 };
 const cinnamonSugar = {
   name: 'Cinnamon Sugar Donut',
@@ -27,6 +31,7 @@ const cinnamonSugar = {
   rating: 4,
   category: 'Traditionell',
   image: './images/cinnamon.png',
+  id: 4,
 };
 const raspberryFilled = {
   name: 'Raspberry Filled Donut',
@@ -34,6 +39,7 @@ const raspberryFilled = {
   rating: 4,
   category: 'Fylld',
   image: './images/raspberry.jpg',
+  id: 5,
 };
 const lemonGlazed = {
   name: 'Lemon Glazed Donut',
@@ -41,6 +47,7 @@ const lemonGlazed = {
   rating: 3,
   category: 'Glaserad',
   image: './images/lemon.jpg',
+  id: 6,
 };
 const saltedCaramel = {
   name: 'Salted Caramel Donut',
@@ -48,6 +55,7 @@ const saltedCaramel = {
   rating: 5,
   category: 'Glaserad',
   image: './images/salted_caramel.jpg',
+  id: 7,
 };
 const happyDonut = {
   name: 'Happy Donut',
@@ -55,6 +63,7 @@ const happyDonut = {
   rating: 4,
   category: 'Glaserad',
   image: './images/happy.jpg',
+  id: 8,
 };
 const chocSprinkle = {
   name: 'Chocolate Sprinkle Donut',
@@ -62,6 +71,7 @@ const chocSprinkle = {
   rating: 4,
   category: 'Glaserad',
   image: './images/choc_sprinkle.png',
+  id: 9,
 };
 const plainRing = {
   name: 'Plain Ring Donut',
@@ -69,6 +79,7 @@ const plainRing = {
   rating: 3,
   category: 'Traditionell',
   image: './images/plain.png',
+  id: 10,
 };
 
 const donutProducts = [
