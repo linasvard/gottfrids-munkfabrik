@@ -16,3 +16,7 @@ Om "Pages"-actionet misslyckas första gången så borde det gå igenom efter at
 Om din CSS/bilder inte syns så har du förmodligen inte ändrat/skrivit fel adress i `vite.config.js`-filen.
 
 GitHub Pages-cachen är också ganska "aggressiv"/beständig. Öppna "DevTools" i webbläsaren, klicka på "Network"-fliken och klicka sedan i "Disable cache". Håll DevTools uppe och ladda om sidan, så borde det släppa.
+
+
+Photo by <a href="https://unsplash.com/@anastasiiachepinska?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Anastasiia Chepinska</a> on <a href="https://unsplash.com/photos/white-and-black-floral-round-decor-qZ6uvJHLHFc?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+      
