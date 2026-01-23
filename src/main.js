@@ -171,12 +171,12 @@ function printProducts() {
 
     html += `
       <div class="productCard">
-        <img src="${currentProduct.image}" alt="${currentProduct.name}" />
+        <img src="${currentProduct.image}" alt="${currentProduct.alt}" />
         <h2>${currentProduct.name}</h2>
         <p><span class="categoryText">${currentProduct.category}</span></p>
         <p><span class="priceText">${currentProduct.price} SEK</span></p>
         <p>Betyg: <span class="ratingStars">${'★'.repeat(currentProduct.rating)}</span></p>
-        <button class="addToCartBtn"><img src="./images/cart.png" alt="Lägg i kundvagn"> Lägg i kundvagn</button>
+        <button class="addToCartBtn" data-id="${currentProduct.id}"> <img src="./images/cart.png"> Lägg i kundvagn</button>
       </div>
     `;
   
@@ -191,8 +191,23 @@ function printProducts() {
     });
   
 }
-function addProductToCart() {
-  alert('Produkten har lagts till i kundvagnen!');
+function addProductToCart(e) {
+  
+
+  const clickedBtnId = Number(e.target.dataset.id);
+  const product = donutProducts.find(donutProducts => donutProducts.id === clickedBtnId);
+
+  if (product == undefined) {
+    // vi hittade ingen produkt, avbryt
+    return;
+  }
+
+  cart.push(product);
+  printCart();
+}
+
+function printCart() {
+
 }
 
 
@@ -207,7 +222,7 @@ printProducts();
 - om du trycker på högst till lägst betyg, ska produkterna sorteras i fallande ordning
 - du ska kunna kombinera sortering och filtrering
 - för att rensa sortering, skapa en knapp som återställer filteredDonuts till original arrayen donutProducts och anropa printProducts()
-x
+
 
 */
 
