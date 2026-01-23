@@ -16,6 +16,7 @@ import donutProducts from './products.mjs';
 */
 
 
+const cart = [];
 
 let filteredDonuts = Array.from(donutProducts);
 const products = document.querySelector('#productList');
@@ -195,18 +196,38 @@ function addProductToCart(e) {
   
 
   const clickedBtnId = Number(e.target.dataset.id);
-  const product = donutProducts.find(donutProducts => donutProducts.id === clickedBtnId);
+  const product = donutProducts.find(donutProducts => donutProducts.id == clickedBtnId);
 
   if (product == undefined) {
     // vi hittade ingen produkt, avbryt
     return;
   }
 
-  cart.push(product);
+  product.amount = 1;
+
+  // Kolla om produkten redan finns i varukorgen
+  const index = cart.findIndex(product => product.id == clickedBtnId);
+  if (index == -1) {
+    cart.push(product);
+  } else { // öka antalet istället, för produkten finns redan i varukorgen
+
+  }
+  console.log(cart);
+
+ 
+  
   printCart();
 }
 
+const cartSection = document.querySelector('#cart');
 function printCart() {
+  cartSection.innerHTML = '';
+
+  for (let i = 0; i < cart.length; i++) {
+    cartSection.innerHTML += cart[i].name + '<br>';
+
+  }
+
 
 }
 
