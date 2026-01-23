@@ -207,7 +207,7 @@ printProducts();
 - om du trycker på högst till lägst betyg, ska produkterna sorteras i fallande ordning
 - du ska kunna kombinera sortering och filtrering
 - för att rensa sortering, skapa en knapp som återställer filteredDonuts till original arrayen donutProducts och anropa printProducts()
-
+x
 
 */
 
