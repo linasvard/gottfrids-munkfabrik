@@ -156,7 +156,7 @@ function filterByTraditional() {
   sortRadios.forEach((radio) => {
     radio.checked = false;
   });
-  console.log(filteredDonuts);
+  
 }
 
 
@@ -177,7 +177,11 @@ function printProducts() {
         <p><span class="categoryText">${currentProduct.category}</span></p>
         <p><span class="priceText">${currentProduct.price} SEK</span></p>
         <p>Betyg: <span class="ratingStars">${'★'.repeat(currentProduct.rating)}</span></p>
-        <button class="addToCartBtn" data-id="${currentProduct.id}"> <img src="./images/cart.png"> Lägg i kundvagn</button>
+        <button class="addToCartBtn" data-id="${currentProduct.id}">Lägg i kundvagn</button>
+        
+        <p><button class="decrease" data-id="${currentProduct.id}">-</button>
+        <input type="number" id="amount-${currentProduct.id}" disabled>
+        <button class="increase" data-id="${currentProduct.id}">+</button></p>
       </div>
     `;
   
@@ -186,34 +190,56 @@ function printProducts() {
 
   products.innerHTML = html;
 
-  const addToCartBtns = document.querySelectorAll('.addToCartBtn');
+  const addToCartBtns = document.querySelectorAll('button.addToCartBtn');
   addToCartBtns.forEach((btn) => {
     btn.addEventListener('click', addProductToCart);
     });
-  
+    
+    const increaseBtns = document.querySelectorAll('button.increase');
+    increaseBtns.forEach((btn) => {
+      btn.addEventListener('click', increaseProductCount);
+    });
+    
+    const decreaseBtns = document.querySelectorAll('button.decrease');
+    decreaseBtns.forEach((btn) => {
+      btn.addEventListener('click', decreaseProductCount);
+    });
+}
+
+function increaseProductCount(e) {
+  const clickedBtnId = e.currentTarget.dataset.id;
+  const input = document.querySelector(`#amount-${clickedBtnId}`);
+  console.log(input);
+  input.value = Number(input.value) + 1;
+}
+function decreaseProductCount(e) {
+  const clickedBtnId = e.currentTarget.dataset.id;
+  const input = document.querySelector(`#amount-${clickedBtnId}`);
+
+  const currentValue = Number(input.value);
+  if (currentValue > 0) {
+    input.value = currentValue - 1;
+  }
 }
 function addProductToCart(e) {
-  
-
-  const clickedBtnId = Number(e.target.dataset.id);
-  const product = donutProducts.find(donutProducts => donutProducts.id == clickedBtnId);
+  const clickedBtnId = Number(e.currentTarget.dataset.id);
+  const product = donutProducts.find(product => product.id == clickedBtnId);
 
   if (product == undefined) {
     // vi hittade ingen produkt, avbryt
     return;
   }
 
-  product.amount = 1;
 
   // Kolla om produkten redan finns i varukorgen
   const index = cart.findIndex(product => product.id == clickedBtnId);
   if (index == -1) {
+    product.amount = 1;
     cart.push(product);
   } else { // öka antalet istället, för produkten finns redan i varukorgen
-
+    product.amount += 1;
   }
-  console.log(cart);
-
+  
  
   
   printCart();
@@ -224,7 +250,9 @@ function printCart() {
   cartSection.innerHTML = '';
 
   for (let i = 0; i < cart.length; i++) {
-    cartSection.innerHTML += cart[i].name + '<br>';
+    cartSection.innerHTML += `
+    <p>${cart[i].name} x${cart[i].amount}</p>
+    `;
 
   }
 
