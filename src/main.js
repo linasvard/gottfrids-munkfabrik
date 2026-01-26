@@ -59,14 +59,19 @@ function updateProductInput(productId) {
 // ============================================= 
 
 function createCartItemHTML(item) {
+  const itemSum = item.price * item.amount;
+
   return `
     <div class="cartItem">
       <img src="${item.image}" alt="${item.alt}" class="cartItemImage" />
       <div class="cartItemDetails">
-        <h3>${item.name}</h3>
-        <p class="cartItemCategory">${item.category}</p>
-        <p class="cartItemQuantity">Antal: ${item.amount}</p>
-        <p class="cartItemPrice">${item.price} SEK</p>
+        <h3>${item.name} </h3>
+        <h4 class="cartItemPrice">${item.price} SEK</h4>
+        <p class="cartItemCategory"><strong>Typ: </strong>${item.category}</p>
+        <p class="cartItemQuantity"><span class="subHeadingCart">Antal:</span> ${item.amount}</p>
+        
+        <p class="cartItemSum"> <strong>Summa: </strong>${itemSum} SEK</p>
+        
       </div>
     </div>
   `;
@@ -78,7 +83,33 @@ function printCart() {
   } else {
     cartSection.innerHTML = cart.map(createCartItemHTML).join('');
   }
+
+  if (cart.length === 0) {
+    cartSection.innerHTML = '<p class="emptyCart">Varukorgen är tom</p>';
+    return;
+  }
+
+  cartSection.innerHTML = cart.map(createCartItemHTML).join('');
+
+  const increaseBtns = cartSection.querySelectorAll('.cartIncrease');
+  const decreaseBtns = cartSection.querySelectorAll('.cartDecrease');
+
+  increaseBtns.forEach(btn =>
+    btn.addEventListener('click', e => {
+      const id = Number(e.currentTarget.dataset.id);
+      updateCartItem(id, 1);
+    })
+  );
+
+  decreaseBtns.forEach(btn =>
+    btn.addEventListener('click', e => {
+      const id = Number(e.currentTarget.dataset.id);
+      updateCartItem(id, -1);
+    })
+  );
 }
+
+
 
 // ============================================
 // Filter funktioner

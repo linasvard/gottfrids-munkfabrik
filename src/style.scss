@@ -152,6 +152,10 @@ button {
   text-align: center;
 }
 
+.productCard img {
+  height: 250px;
+}
+
 .categoryText {
   font-size: 16px;
   font-style: italic;
@@ -184,6 +188,64 @@ button {
   margin-right: 8px;
 }
 
+.cartItem {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  align-content: space-between; 
+  padding: 20px 0;
+  border-top: 1.5px rgb(255, 212, 221) solid;
+}
+
+.cartSection {
+  background-color: rgb(255, 255, 255);
+  border-radius: 16px;
+  padding: 24px; 
+  margin: 50px 0;
+  
+}
+
+#cart {
+  background-color: white;
+  
+  border-radius: 16px;
+}
+
+#cart img {
+  max-width: 150px;
+  max-height: 150px;
+  
+}
+
+.subHeadingCart {
+  font-weight: bold;
+}
+
+.cartItemPrice {
+  font-weight: bold;
+  
+}
+
+
+
+.cartItemDetails p {
+  font-size: 0.9rem;
+  padding: 0;
+  margin: 5px 0;
+}
+
+/*
+<div class="cartItem">
+      <img src="${item.image}" alt="${item.alt}" class="cartItemImage" />
+      <div class="cartItemDetails">
+        <h3>${item.name}</h3>
+        <p class="cartItemCategory">${item.category}</p>
+        <p class="cartItemQuantity">Antal: ${item.amount}</p>
+        <p class="cartItemPrice">${item.price} SEK</p>
+      </div>
+    </div>
+
+*/
 
 
 @media (min-width: 800px) {
@@ -203,4 +265,6 @@ button {
     grid-template-columns: 1fr 1fr;
     margin: 24 auto 24px auto;
   }
+
+  
 }
