@@ -190,11 +190,11 @@ button {
 
 .cartItem {
   display: flex;
-  align-items: center;
+  align-items: space-between;
   gap: 20px;
-  align-content: space-between; 
+   
   padding: 20px 0;
-  border-top: 1.5px rgb(255, 212, 221) solid;
+  
 }
 
 .cartSection {
@@ -205,6 +205,11 @@ button {
   
 }
 
+.cartSection h2 {
+  text-align: center;
+
+}
+
 #cart {
   background-color: white;
   
@@ -212,8 +217,8 @@ button {
 }
 
 #cart img {
-  max-width: 150px;
-  max-height: 150px;
+  max-width: 200px;
+  max-height: 200px;
   
 }
 
@@ -265,6 +270,10 @@ button {
     grid-template-columns: 1fr 1fr;
     margin: 24 auto 24px auto;
   }
+
+  
+
+  
 
   
 }

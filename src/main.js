@@ -62,51 +62,79 @@ function createCartItemHTML(item) {
   const itemSum = item.price * item.amount;
 
   return `
+    
     <div class="cartItem">
-      <img src="${item.image}" alt="${item.alt}" class="cartItemImage" />
-      <div class="cartItemDetails">
-        <h3>${item.name} </h3>
-        <h4 class="cartItemPrice">${item.price} SEK</h4>
-        <p class="cartItemCategory"><strong>Typ: </strong>${item.category}</p>
-        <p class="cartItemQuantity"><span class="subHeadingCart">Antal:</span> ${item.amount}</p>
-        
-        <p class="cartItemSum"> <strong>Summa: </strong>${itemSum} SEK</p>
-        
+      <div class="cartImageWrapper">
+        <img src="${item.image}" alt="${item.alt}" class="cartItemImage" />
+      </div>
+      <div class="cartItemWrapper">
+        <div class="cartItemDetails">
+          <h3>${item.name} </h3>
+          <h4 class="cartItemPrice">${item.price} SEK</h4>
+          <p class="cartItemCategory"><strong>Typ: </strong>${item.category}</p>
+
+          <p class="cartItemQuantity"><span class="subHeadingCart">Antal:</span> ${item.amount}</p>
+          <p class="cartItemSum"> <strong>Summa: </strong>${itemSum} SEK</p>
+          <div class="cartControls">
+            <button class="cartDecrease" data-id="${item.id}">−</button>
+            <span class="cartAmount">${item.amount}</span>
+            <button class="cartIncrease" data-id="${item.id}">+</button>
+          </div> 
+        </div>
+
       </div>
     </div>
   `;
 }
 
-function printCart() {
-  if (cart.length === 0) {
-    cartSection.innerHTML = '<p class="emptyCart">Varukorgen är tom</p>';
-  } else {
-    cartSection.innerHTML = cart.map(createCartItemHTML).join('');
+function getCartTotal() {
+  return cart.reduce((sum, item) => {
+    return sum + item.price * item.amount;
+  }, 0);
+
+  
+}
+
+cartSection.addEventListener('click', function (e) {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+
+  const id = Number(btn.dataset.id);
+  if (!id) return;
+
+  if (btn.classList.contains('cartIncrease')) {
+    updateCartItem(id, 1);
   }
 
+  if (btn.classList.contains('cartDecrease')) {
+    updateCartItem(id, -1);
+  }
+
+  if (btn.classList.contains('cartRemove')) {
+    removeCartItem(id);
+  }
+});
+
+function printCart() {
+  // Tom varukorg
   if (cart.length === 0) {
     cartSection.innerHTML = '<p class="emptyCart">Varukorgen är tom</p>';
     return;
   }
 
+  // Rendera produkter
   cartSection.innerHTML = cart.map(createCartItemHTML).join('');
 
-  const increaseBtns = cartSection.querySelectorAll('.cartIncrease');
-  const decreaseBtns = cartSection.querySelectorAll('.cartDecrease');
+  
 
-  increaseBtns.forEach(btn =>
-    btn.addEventListener('click', e => {
-      const id = Number(e.currentTarget.dataset.id);
-      updateCartItem(id, 1);
-    })
-  );
+  // TOTALSUMMA
+  const total = getCartTotal();
 
-  decreaseBtns.forEach(btn =>
-    btn.addEventListener('click', e => {
-      const id = Number(e.currentTarget.dataset.id);
-      updateCartItem(id, -1);
-    })
-  );
+  cartSection.innerHTML += `
+    <div class="cartTotal">
+      <h3>Totalt: ${total} SEK</h3>
+    </div>
+  `;
 }
 
 

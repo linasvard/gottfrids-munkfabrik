@@ -56,7 +56,7 @@ const lemonGlazed = {
   id: 6,
 };
 const saltedCaramel = {
-  name: 'Salted Caramel Donut',
+  name: 'Salted Caramel',
   price: 59,
   rating: 5,
   category: 'Glaserad',
@@ -74,7 +74,7 @@ const happyDonut = {
   id: 8,
 };
 const chocSprinkle = {
-  name: 'Chocolate Sprinkle Donut',
+  name: 'Chocolate Sprinkle',
   price: 49,
   rating: 4,
   category: 'Glaserad',
