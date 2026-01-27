@@ -77,7 +77,7 @@ function createCartItemHTML(item) {
           <p class="cartItemSum"> <strong>Summa: </strong>${itemSum} SEK</p>
           <div class="cartControls">
             <button class="cartDecrease" data-id="${item.id}">−</button>
-            <span class="cartAmount">${item.amount}</span>
+            <label class="cartAmount">${item.amount}</label>
             <button class="cartIncrease" data-id="${item.id}">+</button>
           </div> 
         </div>
@@ -224,6 +224,7 @@ function createProductCardHTML(product) {
       <button class="addToCartBtn" data-id="${product.id}">Lägg i kundvagn</button>
       <p>
         <button class="decrease" data-id="${product.id}">-</button>
+        
         <input type="number" id="amount-${product.id}" value="${amount}" disabled>
         <button class="increase" data-id="${product.id}">+</button>
       </p>

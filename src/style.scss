@@ -15,7 +15,7 @@ body {
   background-color: rgb(255, 65, 103);
   font-family: "Montserrat", sans-serif;
   margin: 0;
-  color: rgb(29, 29, 29);
+  color: rgb(43, 43, 43);
   
  
 }
@@ -156,6 +156,15 @@ button {
   height: 250px;
 }
 
+input {
+  border: none;
+  text-align: center;
+  max-width: 70px;
+  color: black;
+  
+  font-family: "Montserrat", sans-serif;
+}
+
 .categoryText {
   font-size: 16px;
   font-style: italic;
@@ -187,6 +196,15 @@ button {
   vertical-align: middle;
   margin-right: 8px;
 }
+
+.decrease, .increase, .cartIncrease, .cartDecrease {
+  background-color: rgb(255, 65, 103);
+  color: white;
+  font-weight: bold;
+  
+}
+
+/*  Varukorg styling  */
 
 .cartItem {
   display: flex;
@@ -222,13 +240,15 @@ button {
   
 }
 
+
+
 .subHeadingCart {
   font-weight: bold;
 }
 
-.cartItemPrice {
+.cartItemPrice, .priceText {
   font-weight: bold;
-  
+  color: rgb(255, 65, 103);
 }
 
 
@@ -237,6 +257,16 @@ button {
   font-size: 0.9rem;
   padding: 0;
   margin: 5px 0;
+}
+
+.cartControls {
+  margin-top: 16px;
+}
+
+.cartControls label {
+  margin: 0 10px;
+  font-size: 0.9rem;
+  
 }
 
 /*
