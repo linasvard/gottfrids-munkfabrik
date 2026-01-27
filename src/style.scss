@@ -317,10 +317,14 @@ BESTÄLLNINGSFORMULÄR
   font-weight: 600;
 }
 
+.hidden {
+  display: none;
+}
+
 .error {
   color: red;
   font-size: 0.85rem;
-  /*display: none;*/
+  
 }
 
 .nameWrapper {

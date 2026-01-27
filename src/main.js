@@ -324,8 +324,62 @@ function attachProductEventListeners() {
 // Checkout
 // =======================================
 
-const firstName = document.querySelector('#firstname')
-console.log(firstName);
+// Förnamnsvalidering
+const firstNameRegEx = /^(?=(?:\p{L}.*){2,})\p{L}+(?:[-']\p{L}+)*$/u;
+const firstName = document.querySelector('#firstname');
+firstName.addEventListener('change', validateFirstNameField);
+
+function validateFirstNameField() {
+  const inputFieldValue = firstName.value;
+  const isValidFirstName = firstNameRegEx.exec(inputFieldValue);
+  
+  if(isValidFirstName) {
+    firstName.nextElementSibling.classList.add('hidden');
+
+  } else {
+    firstName.nextElementSibling.classList.remove('hidden');
+  }
+
+  
+  return isValidFirstName;
+}
+
+//Email-validering
+const emailRegEx = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+const emailField = document.querySelector('#email');
+emailField.addEventListener('change', validateEmailField);
+
+function validateEmailField() {
+  const inputFieldValue = emailField.value;
+  const isValidEmail = emailRegEx.exec(inputFieldValue);
+  
+  if(isValidEmail) {
+    emailField.nextElementSibling.classList.add('hidden');
+
+  } else {
+    emailField.nextElementSibling.classList.remove('hidden');
+  }
+
+  
+  return isValidEmail;
+}
+
+//Knappen enabled
+const orderBtn = document.querySelector('orderBtn');
+
+function toggleOrdeButtonActive() {
+  const isValidEmail = validateEmailField();
+  if (!isValidEmail) {
+    return;
+  }
+  const isValidFirstName = validateFirstNameField();
+  if (!isValidFirstName) {
+    return;
+  }
+
+  orderBtn.removeAttribute('disabled');
+
+}
 
 // ============================================
 // Eventlisteners
