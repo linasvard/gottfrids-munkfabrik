@@ -141,11 +141,64 @@
         <h2>
           Varukorgen 🛒
         </h2>
-        <div id="cart"><p>Varukorgen är tom.</p></div>
+        <section class="cartWrapper">
+          <div id="cart"><p>Varukorgen är tom.</p></div>
+        </section>
+          
       </section>
 
-      <section class ="orderForm">
-        
+      <section class="checkoutFormSection">
+        <div class="personalInfo">
+          <form id="personalForm">
+            <div class="formHeading">
+                <h3>Kontaktuppgifter</h3>
+            </div>
+            <div class="nameWrapper">
+              
+                <div class="firstName">
+                  <label>
+                    <span>Förnamn</span>
+                    <input type="text" id="firstname" autocomplete="given-name">
+                    <span class="error">Förnamnet måste ha minst två bokstäver</span>
+                  </label>
+                </div>
+
+                <div class="lastName">
+                  <label>
+                    <span>Efternamn</span>
+                    <input type="text" id="lastname" autocomplete="given-name">
+                    <span class="error">Efternamn måste ha minst två bokstäver</span>
+                  </label>
+                </div>
+            </div>
+
+            <div class="adress">
+              
+              <label>
+                <span>Gatuadress</span>
+
+              </label>
+
+            </div>
+
+            <div class="contact">
+              <label>
+                <span>E-post</span>
+                <input type="email" id="email" autocomplete="email">
+                <span class="error">E-post har fel format</span>
+              </label>
+            </div>
+
+            
+
+          </form>
+          <form id="paymentInfo">
+
+          </form>
+
+        <button id="orderBtn" disabled>Lägg order</button>  
+
+        </div>
       </section>
       
 
@@ -153,7 +206,7 @@
     </main>
     
     <footer>
-      footer
+      FOOTER
     </footer>
     <script type="module" src="/src/main.js"></script>
   </body>

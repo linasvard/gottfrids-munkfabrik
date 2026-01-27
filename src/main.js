@@ -21,6 +21,36 @@ function getCartAmount(productId) {
   return cartItem ? cartItem.amount : 0;
 }
 
+function getDiscountedPrice(item) {
+  const discountThreshold = 10;
+  const discountRate = 0.1; // 10 %
+
+  if (item.amount >= discountThreshold) {
+    return item.price * (1 - discountRate);
+  }
+
+  return item.price;
+}
+
+// ============================================
+// Shipping calculation
+// ============================================
+function calculateShipping(subtotal, totalItems) {
+  const freeShippingThreshold = 15;
+  
+  if (totalItems >= freeShippingThreshold) {
+    return 0; // Free shipping
+  }
+  
+  const baseShipping = 25;
+  const percentageShipping = subtotal * 0.1;
+  return baseShipping + percentageShipping;
+}
+
+function getTotalItemCount() {
+  return cart.reduce((sum, item) => sum + item.amount, 0);
+}
+
 // =============================================
 // Lägger till och uppdaterar varukorgen
 // =============================================
@@ -59,8 +89,10 @@ function updateProductInput(productId) {
 // ============================================= 
 
 function createCartItemHTML(item) {
-  const itemSum = item.price * item.amount;
-
+  const effectivePrice = getDiscountedPrice(item);
+  const itemSum = effectivePrice * item.amount;
+  const hasDiscount = item.amount >= 10;
+  
   return `
     
     <div class="cartItem">
@@ -70,11 +102,13 @@ function createCartItemHTML(item) {
       <div class="cartItemWrapper">
         <div class="cartItemDetails">
           <h3>${item.name} </h3>
-          <h4 class="cartItemPrice">${item.price} SEK</h4>
+          <h4 class="cartItemPrice">
+            ${hasDiscount ? `<span style="text-decoration: line-through;">${item.price} SEK</span> ${effectivePrice.toFixed(2)} SEK <span style="color: #28a745; font-weight: bold;">(10% rabatt!)</span>` : `${item.price} SEK`}
+          </h4>
           <p class="cartItemCategory"><strong>Typ: </strong>${item.category}</p>
 
           <p class="cartItemQuantity"><span class="subHeadingCart">Antal:</span> ${item.amount}</p>
-          <p class="cartItemSum"> <strong>Summa: </strong>${itemSum} SEK</p>
+          <p class="cartItemSum"> <strong>Summa: </strong>${itemSum.toFixed(2)} SEK</p>
           <div class="cartControls">
             <button class="cartDecrease" data-id="${item.id}">−</button>
             <label class="cartAmount">${item.amount}</label>
@@ -89,10 +123,9 @@ function createCartItemHTML(item) {
 
 function getCartTotal() {
   return cart.reduce((sum, item) => {
-    return sum + item.price * item.amount;
+    const effectivePrice = getDiscountedPrice(item);
+    return sum + effectivePrice * item.amount;
   }, 0);
-
-  
 }
 
 cartSection.addEventListener('click', function (e) {
@@ -125,14 +158,25 @@ function printCart() {
   // Rendera produkter
   cartSection.innerHTML = cart.map(createCartItemHTML).join('');
 
-  
+  // Calculate totals
+  const subtotal = getCartTotal();
+  const totalItems = getTotalItemCount();
+  const shipping = calculateShipping(subtotal, totalItems);
+  const total = subtotal + shipping;
 
-  // TOTALSUMMA
-  const total = getCartTotal();
+  // TOTALSUMMA MED FRAKT
+  const itemsRemaining = Math.max(0, 15 - totalItems);
+  const shippingMessage = shipping === 0 
+    ? '<span">Fri frakt! 🎉</span>' 
+    : itemsRemaining > 0 
+      ? `${shipping.toFixed(2)} SEK <span style="color: #666; font-size: 0.9em;">(Köp ${itemsRemaining} till för fri frakt!)</span>`
+      : `${shipping.toFixed(2)} SEK`;
 
   cartSection.innerHTML += `
     <div class="cartTotal">
-      <h3>Totalt: ${total} SEK</h3>
+      <p><strong>Delsumma:</strong> ${subtotal.toFixed(2)} SEK</p>
+      <p><strong>Frakt:</strong> ${shippingMessage}</p>
+      <h3 class="totalCart">Totalt: ${total.toFixed(2)} SEK</h3>
     </div>
   `;
 }
@@ -275,6 +319,13 @@ function attachProductEventListeners() {
   const decreaseBtns = products.querySelectorAll('.decrease');
   decreaseBtns.forEach(attachDecreaseListener);
 }
+
+// =======================================
+// Checkout
+// =======================================
+
+const firstName = document.querySelector('#firstname')
+console.log(firstName);
 
 // ============================================
 // Eventlisteners

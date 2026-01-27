@@ -9,7 +9,11 @@
 }
 */
 
-
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
   background-color: rgb(255, 65, 103);
@@ -230,13 +234,13 @@ input {
 
 #cart {
   background-color: white;
-  
+  padding: 0 20px;
   border-radius: 16px;
 }
 
 #cart img {
-  max-width: 200px;
-  max-height: 200px;
+  max-width: 150px;
+  max-height: 150px;
   
 }
 
@@ -269,6 +273,62 @@ input {
   
 }
 
+.totalCart h3 {
+  border-top: 1px black solid;
+}
+
+
+/* 
+
+BESTÄLLNINGSFORMULÄR
+
+*/
+
+.checkoutFormSection {
+  background-color: white;
+  padding: 24px;
+  border-radius: 16px;
+}
+
+.checkoutFormSection form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; // luft mellan fälten
+  margin: 0;
+}
+
+.checkoutFormSection label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-radius: 8px;
+}
+
+.checkoutFormSection input {
+  border-radius: 6px;
+  padding: 4px;
+  border: 1px rgb(183, 183, 183) solid;
+  max-width: 400px;
+  width: 100%;
+  margin: 0;
+}
+
+.checkoutFormSection span {
+  font-weight: 600;
+}
+
+.error {
+  color: red;
+  font-size: 0.85rem;
+  /*display: none;*/
+}
+
+.nameWrapper {
+  display: flex;
+  align-items: space-evenly;
+  gap: 15px;
+}
+
 /*
 <div class="cartItem">
       <img src="${item.image}" alt="${item.alt}" class="cartItemImage" />
@@ -281,6 +341,15 @@ input {
     </div>
 
 */
+
+/* 
+FOOTER
+*/
+
+footer {
+  
+  height: 200px;
+}
 
 
 @media (min-width: 800px) {
