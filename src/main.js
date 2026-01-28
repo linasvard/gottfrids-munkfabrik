@@ -73,6 +73,7 @@ function updateCartItem(productId, change) {
 
   updateProductInput(productId);
   printCart();
+  displayCheckoutSummary();
 }
 // =============================================
 // Uppdaterar antalet i inputfältet
@@ -84,6 +85,8 @@ function updateProductInput(productId) {
     input.value = getCartAmount(productId);
   }
 }
+
+
 // =============================================
 // Rendering av produkter i varukorg
 // ============================================= 
@@ -151,7 +154,7 @@ cartSection.addEventListener('click', function (e) {
 function printCart() {
   // Tom varukorg
   if (cart.length === 0) {
-    cartSection.innerHTML = '<p class="emptyCart">Varukorgen är tom</p>';
+    cartSection.innerHTML = '<p class="emptyCart">Varukorgen är tom.</p>';
     return;
   }
 
@@ -181,6 +184,55 @@ function printCart() {
   `;
 }
 
+// ============================================
+// Checkout Summary ==========================
+// ============================================
+function displayCheckoutSummary() {
+  const checkoutSummary = document.querySelector('#checkoutSummary'); 
+  
+  if (!checkoutSummary) return;
+  
+  if (cart.length === 0) {
+    checkoutSummary.innerHTML = '<p>Varukorgen är tom.</p>';
+    return;
+  }
+
+  // Create summary of cart items
+  const itemsHTML = cart.map(item => {
+    const effectivePrice = getDiscountedPrice(item);
+    const itemSum = effectivePrice * item.amount;
+    const hasDiscount = item.amount >= 10;
+    
+    return `
+      <div class="checkoutItem">
+        <p><strong>${item.name}</strong> x ${item.amount}</p>
+        <p>
+          ${hasDiscount ? 
+            `<span style="text-decoration: line-through;">${item.price} SEK</span> ${effectivePrice.toFixed(2)} SEK` : 
+            `${item.price} SEK`
+          }
+        </p>
+        <p>Summa: ${itemSum.toFixed(2)} SEK</p>
+      </div>
+    `;
+  }).join('');
+
+  // Calculate totals
+  const subtotal = getCartTotal();
+  const totalItems = getTotalItemCount();
+  const shipping = calculateShipping(subtotal, totalItems);
+  const total = subtotal + shipping;
+
+  checkoutSummary.innerHTML = `
+    <h3>Ordersammanfattning</h3>
+    ${itemsHTML}
+    <div class="checkoutTotals">
+      <p><strong>Delsumma:</strong> ${subtotal.toFixed(2)} SEK</p>
+      <p><strong>Frakt:</strong> ${shipping === 0 ? 'Gratis! 🎉' : `${shipping.toFixed(2)} SEK`}</p>
+      <h3>Totalt: ${total.toFixed(2)} SEK</h3>
+    </div>
+  `;
+}
 
 
 // ============================================
@@ -325,7 +377,7 @@ function attachProductEventListeners() {
 // =======================================
 
 // Förnamnsvalidering
-const firstNameRegEx = /^(?=(?:\p{L}.*){2,})\p{L}+(?:[-']\p{L}+)*$/u;
+const firstNameRegEx = /^(?=(?:\p{L}.*){2,})\p{L}+(?:[-']\p{L}+)*$/u; // Valideringen
 const firstName = document.querySelector('#firstname');
 firstName.addEventListener('change', validateFirstNameField);
 
@@ -345,7 +397,7 @@ function validateFirstNameField() {
 }
 
 //Email-validering
-const emailRegEx = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+const emailRegEx = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/; // Valideringen
 const emailField = document.querySelector('#email');
 emailField.addEventListener('change', validateEmailField);
 

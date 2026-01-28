@@ -311,10 +311,18 @@ BESTÄLLNINGSFORMULÄR
   max-width: 400px;
   width: 100%;
   margin: 0;
+  text-align: left;
 }
 
 .checkoutFormSection span {
   font-weight: 600;
+}
+
+.notMandatoryField {
+  font-size: 0.8rem;
+  color: grey;
+  margin-inline: 6px;
+  font-style: italic;
 }
 
 .hidden {

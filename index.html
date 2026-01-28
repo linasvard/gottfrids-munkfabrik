@@ -142,12 +142,20 @@
           Varukorgen 🛒
         </h2>
         <section class="cartWrapper">
-          <div id="cart"><p>Varukorgen är tom.</p></div>
+          <div id="cart">
+            <!----Varukorsrendering---->
+            <p>Varukorgen är tom.</p>
+          </div>
         </section>
           
       </section>
 
       <section class="checkoutFormSection">
+        <h2>Beställningsformulär</h2>
+        
+        <section id="checkoutSummary">
+          <!----Summering av varukorg renderas här----->
+        </section>
         <div class="personalInfo">
           <form id="personalForm">
             <div class="formHeading">
@@ -157,8 +165,8 @@
               
                 <div class="firstName">
                   <label>
-                    <span>Förnamn</span>
-                    <input type="text" id="firstname" autocomplete="given-name">
+                    <span>Förnamn<span class="notMandatoryField"> Frivilligt</span></span></span>
+                    <input type="text" id="firstname" autocomplete="given-name" required>
                     <span class="hidden error">Förnamnet måste ha minst två bokstäver</span>
                   </label>
                 </div>
@@ -166,7 +174,7 @@
                 <div class="lastName">
                   <label>
                     <span>Efternamn</span>
-                    <input type="text" id="lastname" autocomplete="given-name">
+                    <input type="text" id="lastname" autocomplete="given-name" required>
                     <span class="hidden error">Efternamn måste ha minst två bokstäver</span>
                   </label>
                 </div>
@@ -184,7 +192,7 @@
             <div class="contact">
               <label>
                 <span>E-post</span>
-                <input type="email" id="email" autocomplete="email">
+                <input type="email" id="email" autocomplete="email" required>
                 <span class="hidden error">E-post har fel format</span>
               </label>
             </div>
