@@ -377,13 +377,12 @@ function attachProductEventListeners() {
 }
 
 // =======================================
-// Checkout
+// Checkout Validation
 // =======================================
 
 // Förnamnsvalidering
-const firstNameRegEx = /^(?=(?:\p{L}.*){2,})\p{L}+(?:[-']\p{L}+)*$/u; // Valideringen
+const firstNameRegEx = /^(?=(?:\p{L}.*){2,})\p{L}+(?:[-']\p{L}+)*$/u;
 const firstName = document.querySelector('#firstname');
-firstName.addEventListener('change', validateFirstNameField);
 
 function validateFirstNameField() {
   const inputFieldValue = firstName.value;
@@ -391,11 +390,9 @@ function validateFirstNameField() {
   
   if(isValidFirstName) {
     firstName.nextElementSibling.classList.add('hidden');
-
   } else {
     firstName.nextElementSibling.classList.remove('hidden');
   }
-
   
   return isValidFirstName;
 }
@@ -403,7 +400,6 @@ function validateFirstNameField() {
 // Efternamnsvalidering 
 const lastNameRegEx = /^(?=.{2,}$)[A-Za-zÅÄÖåäö]+(?:[ '-][A-Za-zÅÄÖåäö]+)*$/;
 const lastName = document.querySelector('#lastname');
-lastName.addEventListener('change', validateLastNameField);
 
 function validateLastNameField() {
   const inputFieldValue = lastName.value;
@@ -411,7 +407,6 @@ function validateLastNameField() {
 
   if(isValidLastName) {
     lastName.nextElementSibling.classList.add('hidden');
-  
   } else {
     lastName.nextElementSibling.classList.remove('hidden');
   }
@@ -419,11 +414,9 @@ function validateLastNameField() {
   return isValidLastName;
 } 
 
-
 // Address-validering
 const streetAddressRegEx = /^[A-Za-zÅÄÖåäö\s.-]+ \d+[A-Za-z]?(?:\s?(lgh|LGH)\s?\d+)?$/;
 const streetAddress = document.querySelector('#address');
-streetAddress.addEventListener('change', validateStreetAddressField);
 
 function validateStreetAddressField() {
   const inputFieldValue = streetAddress.value;
@@ -431,7 +424,6 @@ function validateStreetAddressField() {
 
   if(isValidStreetAddress) {
     streetAddress.nextElementSibling.classList.add('hidden');
-  
   } else {
     streetAddress.nextElementSibling.classList.remove('hidden');
   }
@@ -440,10 +432,8 @@ function validateStreetAddressField() {
 } 
 
 // Postnummer validering
-
 const postalCodeRegEx = /^\d{3}\s?\d{2}$/;
 const postalCode = document.querySelector('#postalnumber');
-postalCode.addEventListener('change', validatePostalCodeField);
 
 function validatePostalCodeField() {
   const inputFieldValue = postalCode.value;
@@ -451,7 +441,6 @@ function validatePostalCodeField() {
 
   if(isValidPostalCode) {
     postalCode.nextElementSibling.classList.add('hidden');
-  
   } else {
     postalCode.nextElementSibling.classList.remove('hidden');
   }
@@ -459,11 +448,9 @@ function validatePostalCodeField() {
   return isValidPostalCode;
 } 
 
-// postort validering 
-
+// Postort validering 
 const cityRegEx = /^(?=.{2,}$)[A-Za-zÅÄÖåäö]+(?:[ '-][A-Za-zÅÄÖåäö]+)*$/;
 const city = document.querySelector('#city');
-city.addEventListener('change', validateCityField);
 
 function validateCityField() {
   const inputFieldValue = city.value;
@@ -471,7 +458,6 @@ function validateCityField() {
 
   if(isValidCity) {
     city.nextElementSibling.classList.add('hidden');
-  
   } else {
     city.nextElementSibling.classList.remove('hidden');
   }
@@ -479,11 +465,9 @@ function validateCityField() {
   return isValidCity;
 } 
 
-// portkod validering
-
+// Portkod validering
 const doorCodeRegEx = /^\d{0,10}$/;
 const doorCode = document.querySelector('#doorcode');
-doorCode.addEventListener('change', validateDoorCodeField);
 
 function validateDoorCodeField() {
   const inputFieldValue = doorCode.value;
@@ -491,7 +475,6 @@ function validateDoorCodeField() {
 
   if(isValidDoorCode) {
     doorCode.nextElementSibling.classList.add('hidden');
-  
   } else {
     doorCode.nextElementSibling.classList.remove('hidden');
   }
@@ -499,10 +482,9 @@ function validateDoorCodeField() {
   return isValidDoorCode;
 }
 
-//Email-validering
-const emailRegEx = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/; // Valideringen
+// Email-validering
+const emailRegEx = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const emailField = document.querySelector('#email');
-emailField.addEventListener('change', validateEmailField);
 
 function validateEmailField() {
   const inputFieldValue = emailField.value;
@@ -510,21 +492,16 @@ function validateEmailField() {
   
   if(isValidEmail) {
     emailField.nextElementSibling.classList.add('hidden');
-
   } else {
     emailField.nextElementSibling.classList.remove('hidden');
   }
-
   
   return isValidEmail;
 }
 
-
 // Telefonnummer Validering
-
-const phoneNumberRegEx = /^(\+46\s?|0)[1-9]\d{1,2}[-\s]?\d{2,3}[-\s]?\d{2,3}$/; // Valideringen
+const phoneNumberRegEx = /^(\+46\s?|0)[1-9]\d{1,2}[-\s]?\d{2,3}[-\s]?\d{2,3}$/;
 const phoneNumber = document.querySelector('#phonenumber');
-phoneNumber.addEventListener('change', validatePhoneNumberField);
 
 function validatePhoneNumberField() {
   const inputFieldValue = phoneNumber.value;
@@ -532,31 +509,48 @@ function validatePhoneNumberField() {
   
   if(isValidPhoneNumber) {
     phoneNumber.nextElementSibling.classList.add('hidden');
-
   } else {
     phoneNumber.nextElementSibling.classList.remove('hidden');
   }
-
   
   return isValidPhoneNumber;
 }
 
-//Knappen enabled
-const orderBtn = document.querySelector('orderBtn');
+// =======================================
+// Submit Button Control
+// =======================================
 
-function toggleOrdeButtonActive() {
-  const isValidEmail = validateEmailField();
-  if (!isValidEmail) {
-    return;
-  }
+const orderBtn = document.querySelector('#orderBtn');
+
+function checkAllFieldsValid() {
   const isValidFirstName = validateFirstNameField();
-  if (!isValidFirstName) {
-    return;
+  const isValidLastName = validateLastNameField();
+  const isValidStreetAddress = validateStreetAddressField();
+  const isValidPostalCode = validatePostalCodeField();
+  const isValidCity = validateCityField();
+  const isValidDoorCode = validateDoorCodeField();
+  const isValidEmail = validateEmailField();
+  const isValidPhoneNumber = validatePhoneNumberField();
+
+  // Enable button only if ALL fields are valid
+  if (isValidFirstName && isValidLastName && isValidStreetAddress && 
+      isValidPostalCode && isValidCity && isValidDoorCode && 
+      isValidEmail && isValidPhoneNumber) {
+    orderBtn.removeAttribute('disabled');
+  } else {
+    orderBtn.setAttribute('disabled', 'true');
   }
-
-  orderBtn.removeAttribute('disabled');
-
 }
+
+// Add event listeners to all fields
+firstName.addEventListener('change', checkAllFieldsValid);
+lastName.addEventListener('change', checkAllFieldsValid);
+streetAddress.addEventListener('change', checkAllFieldsValid);
+postalCode.addEventListener('change', checkAllFieldsValid);
+city.addEventListener('change', checkAllFieldsValid);
+doorCode.addEventListener('change', checkAllFieldsValid);
+emailField.addEventListener('change', checkAllFieldsValid);
+phoneNumber.addEventListener('change', checkAllFieldsValid);
 
 // =====================================
 // Växla mellan kort och faktura =======
