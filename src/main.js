@@ -221,7 +221,7 @@ function displayCheckoutSummary() {
   }).join('');
 
   // Calculate totals //
-  
+
   const subtotal = getCartTotal();
   const totalItems = getTotalItemCount();
   const shipping = calculateShipping(subtotal, totalItems);
@@ -400,6 +400,10 @@ function validateFirstNameField() {
   return isValidFirstName;
 }
 
+// Efternamnsvalidering 
+const lastNameRegEx = /^(?=.{2,}$)[A-Za-zÅÄÖåäö]+(?:[ '-][A-Za-zÅÄÖåäö]+)*$/;
+const lastName = document.querySelector('#lastname');
+
 //Email-validering
 const emailRegEx = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/; // Valideringen
 const emailField = document.querySelector('#email');
@@ -420,6 +424,10 @@ function validateEmailField() {
   return isValidEmail;
 }
 
+// Gatuadress-validering
+const addressRegEx = /^[A-Za-zÅÄÖåäö\s.-]+ \d+[A-Za-z]?(?:\s?(lgh|LGH)\s?\d+)?$/;
+const addressField = document.querySelector('#address');
+
 //Knappen enabled
 const orderBtn = document.querySelector('orderBtn');
 
@@ -436,6 +444,13 @@ function toggleOrdeButtonActive() {
   orderBtn.removeAttribute('disabled');
 
 }
+
+// =====================================
+// Växla mellan kort och faktura =======
+// =====================================
+
+const cardRadioBtn = document.querySelector('input[type="radio"].card');
+
 
 // ============================================
 // Eventlisteners

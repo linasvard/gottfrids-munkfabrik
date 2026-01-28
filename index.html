@@ -149,134 +149,164 @@
         </section>
           
       </section>
-
-      <section class="checkoutFormSection">
+      <section class="orderFormWrapper">
         <h2>Beställningsformulär</h2>
-        
-        
-        <div class="personalInfo">
-          <form id="personalForm">
-            <div class="formHeading">
-                <h3>Kontaktuppgifter</h3>
-            </div>
-            
-            <div class="nameWrapper">
-              
-              <div class="firstNameSection">
-                <label>
-                  <span>Förnamn</span>
-                  <input type="text" id="firstname" autocomplete="given-name" required>
-                  <span class="hidden error">Förnamnet måste ha minst två bokstäver</span>
-                </label>
-              </div>
-
-              <div class="lastNameSection">
-                <label class>
-                  <span>Efternamn</span>
-                  <input type="text" id="lastname" autocomplete="given-name" required>
-                  <span class="hidden error">Efternamn måste ha minst två bokstäver</span>
-                </label>
-              </div>
-                
-            </div>
-
-            <div class="addressWrapper1">
-
-              <div class="addressSection">
-                <label>
-                  <span>Gatuadress</span>
-                  <input type="text" id="address" autocomplete="street-address" required>
-                  <span class="hidden error">Skriv in giltig address</span>
-              </label>
-              </div>
-
-              <div class="postalNumberSection">
-                <label>
-                  <span>Postnummer</span>
-                  <input type="text" id="postalNumber" autocomplete="postal-code" required>
-                  <span class="hidden error">Skriv in giltigt postnummer</span>
-              </label>
-              </div>
-              
-            </div>
-
-            <div class="addressWrapper2">
-
-              <div class="citySection">
-                <label>
-                  <span>Postort</span>
-                  <input type="text" id="cityAddress" autocomplete="address-level2" required>
-                  <span class="hidden error">Skriv in giltig ort</span>
-              </label>
-              </div>
-
-              <div class="doorCodeSection">
-                <label>
-                  <span>Ev. portkod<span class="notMandatoryField"> Frivilligt</span></span>
-                  <input type="text" id="doorCode" autocomplete="address-level3" required>
-                  <span class="hidden error">Skriv in giltig portkod</span>
-              </label>
-              </div>
-              
-            </div>
-
-            <div class="contactWrapper">
-              
-              <div class="emailSection">
-                <label>
-                  <span>E-post</span>
-                  <input type="email" id="email" autocomplete="email" required>
-                  <span class="hidden error">E-post har fel format</span>
-                </label>
-              </div>
-              
-              <div class="phoneNumberSection">
-                <label>
-                  <span>Telefonnummer</span>
-                  <input type="tel" id="phoneNumber" autocomplete="email" required>
-                  <span class="hidden error">Telefonnummer har fel format</span>
-                </label>
-              </div>
-              
-            </div>
-
-            
-
-          </form>
+      
+        <section class="checkoutFormSection">
           
-        </div>
-        
-        <section class="paymentInfoSection">
-          <form id="paymentInfo">
+          
+          
+          <div class="personalInfo">
+            <form id="personalForm">
+              <div class="formHeading">
+                  <h3>Kontaktuppgifter</h3>
+              </div>
+              
+              <div class="nameWrapper">
+                
+                <div class="firstNameSection">
+                  <label>
+                    <span>Förnamn</span>
+                    <input type="text" id="firstname" autocomplete="given-name" required>
+                    <span class="hidden error">Förnamnet måste ha minst två bokstäver</span>
+                  </label>
+                </div>
 
-          </form>
+                <div class="lastNameSection">
+                  <label class>
+                    <span>Efternamn</span>
+                    <input type="text" id="lastname" autocomplete="given-name" required>
+                    <span class="hidden error">Efternamn måste ha minst två bokstäver</span>
+                  </label>
+                </div>
+                  
+              </div>
 
-          <div id="checkoutSummary">
-          <!----Summering av varukorg renderas här----->
-          </div>  
+              <div class="addressWrapper1">
 
-          <div class="consentSection">
-            <label>
-              <span>
-                Jag godkänner bahandling av mina personuppgifter enligt 
-                <a href="/integritetspolicy" target="_blank">integritetspolicyn</a>
-              </span>
-              <input type="checkbox" id="privacyConsent" name="privacyConsent" required>
-              <span class="hidden error">Du måste godkänna behandling av personuppgifter</span>
-            </label>
+                <div class="addressSection">
+                  <label>
+                    <span>Gatuadress</span>
+                    <input type="text" id="address" autocomplete="street-address" required>
+                    <span class="hidden error">Skriv in giltig address</span>
+                </label>
+                </div>
+
+                <div class="postalNumberSection">
+                  <label>
+                    <span>Postnummer</span>
+                    <input type="text" id="postalnumber" autocomplete="postal-code" required>
+                    <span class="hidden error">Skriv in giltigt postnummer</span>
+                </label>
+                </div>
+                
+              </div>
+
+              <div class="addressWrapper2">
+
+                <div class="citySection">
+                  <label>
+                    <span>Postort</span>
+                    <input type="text" id="cityaddress" autocomplete="address-level2" required>
+                    <span class="hidden error">Skriv in giltig ort</span>
+                </label>
+                </div>
+
+                <div class="doorCodeSection">
+                  <label>
+                    <span>Ev. portkod<span class="notMandatoryField"> Frivilligt</span></span>
+                    <input type="text" id="doorcode" autocomplete="address-level3" required>
+                    <span class="hidden error">Skriv in giltig portkod</span>
+                </label>
+                </div>
+                
+              </div>
+
+              <div class="contactWrapper">
+                
+                <div class="emailSection">
+                  <label>
+                    <span>E-post</span>
+                    <input type="email" id="email" autocomplete="email" required>
+                    <span class="hidden error">E-post har fel format</span>
+                  </label>
+                </div>
+                
+                <div class="phoneNumberSection">
+                  <label>
+                    <span>Telefonnummer</span>
+                    <input type="tel" id="phonenumber" autocomplete="email" required>
+                    <span class="hidden error">Telefonnummer har fel format</span>
+                  </label>
+                </div>
+                
+              </div>
+
+              
+
+            </form>
             
-           
-
           </div>
+          
+          <section class="paymentInfoSection">
+            <form id="paymentInfo">
+              <div class="formHeading">
+                  <h3>Betalningsuppgifter</h3>
+              </div>
+              <div class="paymentOption">
+                <label>
+                  <span>Kort</span>
+                  <input type="radio" name="invoiceOrCard" value="card" class="card" checked>
+                </label>
+                <label>
+                  <span>Faktura</span>
+                  <input type="radio" name="invoiceOrCard" value="invoice" class="invoice">
+                </label>
+              </div>
+              <div id="cardPayment" class="hidden">
+                Betala med kort
+              </div>
+              <div id="invoicePayment" class="hidden">
+                Betalning med faktura
+              </div>
+            </form>
 
-          <button id="orderBtn" disabled>Lägg beställning</button>    
+                
+          </section>
+          
+          
+          
         </section>
         
+        <section class="reviewOrderWrapper">
+          <div id="checkoutSummary">
+            <!----Summering av varukorg renderas här----->
+            </div>  
 
-        
+            <div class="consentSection">
+              <label>
+                <span>
+                  Jag godkänner bahandling av mina personuppgifter enligt 
+                  <a href="/integritetspolicy" target="_blank">integritetspolicyn</a>
+                </span>
+                <input type="checkbox" id="privacyConsent" name="privacyConsent" required>
+                <span class="hidden error">Du måste godkänna behandling av personuppgifter</span>
+              </label>
+            </div>
+
+            <div class="newsletterSection">
+              <label>
+                <span>Jag vill ta emot nyhetsbrev via e-post</span>
+                <input type="checkbox" id="newsletterConsent" name="newsletterConsent" checked>
+
+              </label>
+            </div> 
+
+            
+
+            <button id="orderBtn" disabled>Lägg beställning</button>
+        </section>
       </section>
-      
-      
 
 
     </main>
