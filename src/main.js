@@ -197,7 +197,10 @@ function displayCheckoutSummary() {
     return;
   }
 
-  // Create summary of cart items
+  // -----------------------------
+  // Create summary of cart items 
+  // -----------------------------
+
   const itemsHTML = cart.map(item => {
     const effectivePrice = getDiscountedPrice(item);
     const itemSum = effectivePrice * item.amount;
@@ -217,7 +220,8 @@ function displayCheckoutSummary() {
     `;
   }).join('');
 
-  // Calculate totals
+  // Calculate totals //
+  
   const subtotal = getCartTotal();
   const totalItems = getTotalItemCount();
   const shipping = calculateShipping(subtotal, totalItems);
