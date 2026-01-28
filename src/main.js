@@ -403,6 +403,81 @@ function validateFirstNameField() {
 // Efternamnsvalidering 
 const lastNameRegEx = /^(?=.{2,}$)[A-Za-zÅÄÖåäö]+(?:[ '-][A-Za-zÅÄÖåäö]+)*$/;
 const lastName = document.querySelector('#lastname');
+lastName.addEventListener('change', validateLastNameField);
+
+function validateLastNameField() {
+  const inputFieldValue = lastName.value;
+  const isValidLastName = lastNameRegEx.exec(inputFieldValue);
+
+  if(isValidLastName) {
+    lastName.nextElementSibling.classList.add('hidden');
+  
+  } else {
+    lastName.nextElementSibling.classList.remove('hidden');
+  }
+
+  return isValidLastName;
+} 
+
+
+// Address-validering
+const streetAddressRegEx = /^[A-Za-zÅÄÖåäö\s.-]+ \d+[A-Za-z]?(?:\s?(lgh|LGH)\s?\d+)?$/;
+const streetAddress = document.querySelector('#address');
+streetAddress.addEventListener('change', validateStreetAddressField);
+
+function validateStreetAddressField() {
+  const inputFieldValue = streetAddress.value;
+  const isValidStreetAddress = streetAddressRegEx.exec(inputFieldValue);
+
+  if(isValidStreetAddress) {
+    streetAddress.nextElementSibling.classList.add('hidden');
+  
+  } else {
+    streetAddress.nextElementSibling.classList.remove('hidden');
+  }
+
+  return isValidStreetAddress;
+} 
+
+// Postnummer validering
+
+const postalCodeRegEx = /^\d{3}\s?\d{2}$/;
+const postalCode = document.querySelector('#postalnumber');
+postalCode.addEventListener('change', validatePostalCodeField);
+
+function validatePostalCodeField() {
+  const inputFieldValue = postalCode.value;
+  const isValidPostalCode = postalCodeRegEx.exec(inputFieldValue);
+
+  if(isValidPostalCode) {
+    postalCode.nextElementSibling.classList.add('hidden');
+  
+  } else {
+    postalCode.nextElementSibling.classList.remove('hidden');
+  }
+
+  return isValidPostalCode;
+} 
+
+// postort validering 
+
+const cityRegEx = /^(?=.{2,}$)[A-Za-zÅÄÖåäö]+(?:[ '-][A-Za-zÅÄÖåäö]+)*$/;
+const city = document.querySelector('#city');
+city.addEventListener('change', validateCityField);
+
+function validateCityField() {
+  const inputFieldValue = city.value;
+  const isValidCity = cityRegEx.exec(inputFieldValue);
+
+  if(isValidCity) {
+    city.nextElementSibling.classList.add('hidden');
+  
+  } else {
+    city.nextElementSibling.classList.remove('hidden');
+  }
+
+  return isValidCity;
+} 
 
 //Email-validering
 const emailRegEx = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/; // Valideringen
@@ -424,9 +499,7 @@ function validateEmailField() {
   return isValidEmail;
 }
 
-// Gatuadress-validering
-const addressRegEx = /^[A-Za-zÅÄÖåäö\s.-]+ \d+[A-Za-z]?(?:\s?(lgh|LGH)\s?\d+)?$/;
-const addressField = document.querySelector('#address');
+
 
 //Knappen enabled
 const orderBtn = document.querySelector('orderBtn');
