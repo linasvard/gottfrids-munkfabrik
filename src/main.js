@@ -520,6 +520,26 @@ function validateEmailField() {
 }
 
 
+// Telefonnummer Validering
+
+const phoneNumberRegEx = /^(\+46\s?|0)[1-9]\d{1,2}[-\s]?\d{2,3}[-\s]?\d{2,3}$/; // Valideringen
+const phoneNumber = document.querySelector('#phonenumber');
+phoneNumber.addEventListener('change', validatePhoneNumberField);
+
+function validatePhoneNumberField() {
+  const inputFieldValue = phoneNumber.value;
+  const isValidPhoneNumber = phoneNumberRegEx.exec(inputFieldValue);
+  
+  if(isValidPhoneNumber) {
+    phoneNumber.nextElementSibling.classList.add('hidden');
+
+  } else {
+    phoneNumber.nextElementSibling.classList.remove('hidden');
+  }
+
+  
+  return isValidPhoneNumber;
+}
 
 //Knappen enabled
 const orderBtn = document.querySelector('orderBtn');
