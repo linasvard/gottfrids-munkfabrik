@@ -479,6 +479,26 @@ function validateCityField() {
   return isValidCity;
 } 
 
+// portkod validering
+
+const doorCodeRegEx = /^\d{0,10}$/;
+const doorCode = document.querySelector('#doorcode');
+doorCode.addEventListener('change', validateDoorCodeField);
+
+function validateDoorCodeField() {
+  const inputFieldValue = doorCode.value;
+  const isValidDoorCode = doorCodeRegEx.exec(inputFieldValue);
+
+  if(isValidDoorCode) {
+    doorCode.nextElementSibling.classList.add('hidden');
+  
+  } else {
+    doorCode.nextElementSibling.classList.remove('hidden');
+  }
+
+  return isValidDoorCode;
+}
+
 //Email-validering
 const emailRegEx = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/; // Valideringen
 const emailField = document.querySelector('#email');
