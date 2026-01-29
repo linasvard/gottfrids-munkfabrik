@@ -184,6 +184,13 @@ function printCart() {
   `;
 }
 
+// ===============================
+// Specielfunktion rabatt måndagar
+// ===============================
+
+const date = new Date(2026, 1, 2, 9, 0); // Måndag innan klockan 10
+console.log(date);
+
 // ============================================
 // Checkout Summary ==========================
 // ============================================
@@ -596,6 +603,21 @@ privacyConsent.addEventListener('change', checkAllFieldsValid);
 // =====================================
 
 const cardRadioBtn = document.querySelector('input[type="radio"].card');
+const invoiceRadioBtn = document.querySelector('input[type="radio"].invoice');
+cardRadioBtn.addEventListener('change', toggleInvoiceOrCardPayment);
+invoiceRadioBtn.addEventListener('change', toggleInvoiceOrCardPayment);
+
+function toggleInvoiceOrCardPayment(e) {
+  const selectedPaymentMethod = e.target.value;
+  if(selectedPaymentMethod == 'invoice') {
+    document.querySelector('#invoicePayment').classList.remove('hidden');
+    document.querySelector('#cardPayment').classList.add('hidden');
+  } else {
+    document.querySelector('#invoicePayment').classList.add('hidden');
+    document.querySelector('#cardPayment').classList.remove('hidden');
+  }
+
+}
 
 
 // ============================================

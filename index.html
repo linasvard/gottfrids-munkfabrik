@@ -254,18 +254,30 @@
                   <h3>Betalningsuppgifter</h3>
               </div>
               <div class="paymentOption">
+                
+                <!----Val: Kortbetalning---->
+
                 <label>
                   <span>Kort</span>
                   <input type="radio" name="invoiceOrCard" value="card" class="card" checked>
                 </label>
+                
+                <!----Val: Faktura (endast under 800kr---->
+                
                 <label>
                   <span>Faktura</span>
                   <input type="radio" name="invoiceOrCard" value="invoice" class="invoice">
                 </label>
               </div>
+              
+              <!----Formulär för KORT----->
+              
               <div id="cardPayment" class="hidden">
                 Betala med kort
               </div>
+
+              <!-----Formulär för FAKTURA------>
+
               <div id="invoicePayment" class="hidden">
                 Betalning med faktura
               </div>
