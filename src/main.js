@@ -533,11 +533,29 @@ function validateDiscountField() {
   return isValidDiscountCode;
 }
 
+// Godkänna hantering av personuppgifter - validering
+const privacyConsent = document.querySelector('#privacyconsent');
+
+function validatePrivacy() {
+  const isValidPrivacy = privacyConsent.checked;
+
+  if (isValidPrivacy) {
+    privacyConsent.nextElementSibling
+      .classList.add('hidden');
+  } else {
+    privacyConsent.nextElementSibling
+      .classList.remove('hidden');
+  }
+
+  return isValidPrivacy;
+}
+
 // =======================================
 // Submit Button Control
 // =======================================
 
 const orderBtn = document.querySelector('#orderBtn');
+orderBtn.setAttribute('disabled', 'true');
 
 function checkAllFieldsValid() {
   const isValidFirstName = validateFirstNameField();
@@ -549,11 +567,12 @@ function checkAllFieldsValid() {
   const isValidEmail = validateEmailField();
   const isValidPhoneNumber = validatePhoneNumberField();
   const isValidDiscountCode = validateDiscountField ();
+  const isValidPrivacyConsent = validatePrivacy ();
 
   // Enable button only if ALL fields are valid
   if (isValidFirstName && isValidLastName && isValidStreetAddress && 
       isValidPostalCode && isValidCity && isValidDoorCode && 
-      isValidEmail && isValidPhoneNumber) {
+      isValidEmail && isValidPhoneNumber && isValidDiscountCode && isValidPrivacyConsent) {
     orderBtn.removeAttribute('disabled');
   } else {
     orderBtn.setAttribute('disabled', 'true');
@@ -570,6 +589,7 @@ doorCode.addEventListener('change', checkAllFieldsValid);
 emailField.addEventListener('change', checkAllFieldsValid);
 phoneNumber.addEventListener('change', checkAllFieldsValid);
 discountCode.addEventListener('change', checkAllFieldsValid);
+privacyConsent.addEventListener('change', checkAllFieldsValid);
 
 // =====================================
 // Växla mellan kort och faktura =======

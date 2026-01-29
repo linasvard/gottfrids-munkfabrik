@@ -343,6 +343,12 @@ BESTÄLLNINGSFORMULÄR
   
 }
 
+#orderBtn:hover:not(:disabled) {
+  background-color: #218838;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
 #orderBtn:disabled {
   background-color: #cccccc;
   color: #666666;
