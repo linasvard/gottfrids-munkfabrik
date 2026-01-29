@@ -293,20 +293,23 @@ BESTÄLLNINGSFORMULÄR
 }
 .checkoutFormSection {
   padding: 24px;
-  display: grid;
+  
+
 }
 
 
 .checkoutFormSection form {
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
   gap: 1rem; 
   margin: 0;
 }
 
 .checkoutFormSection label {
-  display: flex;
+  display: grid;
   flex-direction: column;
+  
   gap: 0.25rem;
   border-radius: 8px;
 }
@@ -315,7 +318,7 @@ BESTÄLLNINGSFORMULÄR
   border-radius: 6px;
   padding: 4px;
   border: 1px rgb(183, 183, 183) solid;
-  max-width: 100%;
+  max-width: 1000px;
   width: 100%;
   margin: 0;
   text-align: left;
@@ -337,8 +340,10 @@ BESTÄLLNINGSFORMULÄR
 }
 
 .error {
-  color: red;
-  font-size: 0.85rem;
+  color: rgb(255, 85, 85);
+  font-size: 0.8rem;
+  font-weight: none;
+  font-style: italic;
   
 }
 
@@ -356,14 +361,15 @@ BESTÄLLNINGSFORMULÄR
 }
 
 .nameWrapper, .addressWrapper1, .addressWrapper2, .contactWrapper {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  justify-content: space-between;
   gap: 20px;
 }
 
 .paymentOption {
   display: flex;
-  gap: 16px;    
+  justify-content: flex-start;
+  gap: 50px;    
   align-items: center;
 }
 
@@ -386,10 +392,6 @@ BESTÄLLNINGSFORMULÄR
   gap: 20px;
 }
 
-#cardPaymentform input {
-  
-  width: 100%;
-}
 
 #cvcAndExpire {
   display: grid;
@@ -417,6 +419,21 @@ label input[type="checkbox"] {
   border-radius: 16px;
   margin-top: -21px;
 }
+
+.orderOrCancel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 50px;
+}
+
+#clearOrderAndForm {
+  background-color: rgb(192, 36, 36);
+  color: white;
+  border-color: rgb(0, 0, 0);
+}
+
+
 
 /*
 <div class="cartItem">
@@ -449,7 +466,7 @@ footer {
   .checkoutFormSection {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 24px;
+    gap: 20px;
   }
 } 
 
@@ -467,7 +484,11 @@ footer {
     margin: 24 auto 24px auto;
   }
 
-  
+  .checkoutFormSection {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 150px;
+  }
 
   
 
