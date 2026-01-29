@@ -540,6 +540,25 @@ function validateDiscountField() {
   return isValidDiscountCode;
 }
 
+//Personnummer-validering
+const socialNumberRegEx = /^(?:\d{2})?\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[-+]?\d{4}$/;
+const socialNumber = document.querySelector('#socialnumber');
+
+function validateSocialNumberField() {
+  const inputFieldValue = socialNumber.value;
+  const isValidSocialNumber = socialNumberRegEx.exec(inputFieldValue);
+
+  if(isValidSocialNumber) {
+    socialNumber.nextElementSibling.classList.add('hidden');
+
+  } else {
+    socialNumber.nextElementSibling.classList.remove('hidden');
+  }
+
+  return isValidSocialNumber;
+}
+
+
 // Godkänna hantering av personuppgifter - validering
 const privacyConsent = document.querySelector('#privacyconsent');
 
@@ -575,11 +594,12 @@ function checkAllFieldsValid() {
   const isValidPhoneNumber = validatePhoneNumberField();
   const isValidDiscountCode = validateDiscountField ();
   const isValidPrivacyConsent = validatePrivacy ();
+  const isValidSocialNumber = validateSocialNumberField ();
 
   // Enable button only if ALL fields are valid
   if (isValidFirstName && isValidLastName && isValidStreetAddress && 
       isValidPostalCode && isValidCity && isValidDoorCode && 
-      isValidEmail && isValidPhoneNumber && isValidDiscountCode && isValidPrivacyConsent) {
+      isValidEmail && isValidPhoneNumber && isValidDiscountCode && isValidPrivacyConsent && isValidSocialNumber) {
     orderBtn.removeAttribute('disabled');
   } else {
     orderBtn.setAttribute('disabled', 'true');
@@ -597,6 +617,7 @@ emailField.addEventListener('change', checkAllFieldsValid);
 phoneNumber.addEventListener('change', checkAllFieldsValid);
 discountCode.addEventListener('change', checkAllFieldsValid);
 privacyConsent.addEventListener('change', checkAllFieldsValid);
+socialNumber.addEventListener('change', checkAllFieldsValid);
 
 // =====================================
 // Växla mellan kort och faktura =======

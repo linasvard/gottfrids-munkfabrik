@@ -273,7 +273,31 @@
               <!----Formulär för KORT----->
               
               <div id="cardPayment" class="hidden">
-                Betala med kort
+                <form id="cardPaymenForm">
+                  <div id="cardPaymentFormWrapper">  
+                    <div id="nameOnCardWrapper">
+                      <span>Namn på kort</span>
+                      <input type="text" name="cardForm" placeholder="För- och efternamn" class="fullname">
+                    </div>
+
+                    <div id="cardNumberWrapper">
+                      <span>Kortnummer</span>
+                      <input type="text" name="cardForm" placeholder="ex. 1234 4567 8909 1234" class="cardNumber">
+                    </div>
+                    <div id="cvcAndExpireWrapper">
+                      <div id="cvcAndExpire">
+                        <div>
+                          <span>Giltigt till<span class="expireInput">MMYY</span></span>
+                          <input type="text" name="cardForm" placeholder="MMYY" class="expiredate">
+                        </div>
+                        <div>
+                          <span>CVC</span>
+                          <input type="text" name="cardForm" placeholder="ex. 123" class="cvc">
+                        </div>
+                      </div>
+                    </div>
+                  </div>  
+                </form>
               </div>
 
               <!-----Formulär för FAKTURA------>
@@ -284,24 +308,30 @@
                 <form id="invoice">
                 <label>
                   <span>Personnummer <span class="socialNumber">(YYYYMMDD-XXXX)</span></span>
-                  <input type="text" name="socialnumber" placeholder="YYYYMMDD-XXXX" class="socialnumber">
+                  <input type="text" id="socialnumber" name="socialnumber" placeholder="YYYYMMDD-XXXX" required>
+                  <span class="hidden error">Ogiltigt format</span>
                 </label>
                 </form>
               </div>
             </form>
-            <div class="discountCodeSection">
+            
+
+          </section>
+        
+        <section class="discountCodeWrapper">
+          <div class="discountCodeSection">
               <label>
                 <span>Rabattkod<span class="notMandatoryField"> Frivilligt</span></span>
                 <input type="text" id="discount">
                 <span class="hidden error">Ogiltig rabattkod</span>
               </label>
           
-            </div>
-
-          </section>
-            
+          </div>    
+        </section>
         </section>
         
+
+
         <section class="reviewOrderWrapper">
           
           

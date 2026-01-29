@@ -293,7 +293,7 @@ BESTÄLLNINGSFORMULÄR
 }
 .checkoutFormSection {
   padding: 24px;
-  
+  display: grid;
 }
 
 
@@ -315,7 +315,7 @@ BESTÄLLNINGSFORMULÄR
   border-radius: 6px;
   padding: 4px;
   border: 1px rgb(183, 183, 183) solid;
-  max-width: 900px;
+  max-width: 100%;
   width: 100%;
   margin: 0;
   text-align: left;
@@ -325,7 +325,7 @@ BESTÄLLNINGSFORMULÄR
   font-weight: 600;
 }
 
-.notMandatoryField, .socialNumber {
+.notMandatoryField, .socialNumber, .expireInput {
   font-size: 0.8rem;
   color: grey;
   margin-inline: 6px;
@@ -356,8 +356,8 @@ BESTÄLLNINGSFORMULÄR
 }
 
 .nameWrapper, .addressWrapper1, .addressWrapper2, .contactWrapper {
-  display: flex;
-  align-items: space-evenly;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
 
@@ -372,6 +372,29 @@ BESTÄLLNINGSFORMULÄR
   align-items: center;
   gap: 6px;         
   cursor: pointer;
+}
+
+#cardPaymentForm {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+#cardPaymentFormWrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+#cardPaymentform input {
+  
+  width: 100%;
+}
+
+#cvcAndExpire {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
 .consentSection label, .newsletterSection label {
@@ -424,8 +447,8 @@ footer {
   }
 
   .checkoutFormSection {
-    display: flex;
-    align-items: space-evenly;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 24px;
   }
 } 
