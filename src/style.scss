@@ -1,3 +1,4 @@
+
 // Montserrat font styles
 // <weight>: Use a value from 100 to 900
 // <uniquifier>: Use a unique and descriptive class name
@@ -15,6 +16,8 @@
   box-sizing: border-box;
 }
 
+
+
 body {
   background-color: rgb(255, 65, 103);
   font-family: "Montserrat", sans-serif;
@@ -22,6 +25,9 @@ body {
   color: rgb(43, 43, 43);
   
 }
+
+
+
 
 .mainNav {
   display: flex;
@@ -495,6 +501,7 @@ footer {
   
   height: 200px;
 }
+
 
 
 @media (min-width: 800px) {
