@@ -23,13 +23,21 @@ function getCartAmount(productId) {
 
 function getDiscountedPrice(item) {
   const discountThreshold = 10;
-  const discountRate = 0.1; // 10 %
-
-  if (item.amount >= discountThreshold) {
-    return item.price * (1 - discountRate);
+  const volumeDiscountRate = 0.1; // 10%
+  const mondayDiscountRate = 0.1; // 10%
+  
+  let price = item.price;
+  
+  const isMondayDiscount = isMondayMorningDiscount();
+  const hasVolumeDiscount = item.amount >= discountThreshold;
+  
+  // Bara en discount mäjlig
+  // Båda rabatterna är densamma (10%), applicera bara en om båda är aktiva
+  if (isMondayDiscount || hasVolumeDiscount) {
+    price = price * (1 - 0.1); // 10% off
   }
 
-  return item.price;
+  return price;
 }
 
 // ============================================
@@ -93,33 +101,63 @@ function updateProductInput(productId) {
 // ============================================= 
 
 function createCartItemHTML(item) {
+  const isMondayDiscount = isMondayMorningDiscount();
   const effectivePrice = getDiscountedPrice(item);
   const itemSum = effectivePrice * item.amount;
-  const hasDiscount = item.amount >= 10;
+  const hasVolumeDiscount = item.amount >= 10;
+  
+  let priceDisplay = '';
+  
+  if (isMondayDiscount && hasVolumeDiscount) {
+    // Both would apply, but customer only gets one
+    priceDisplay = `
+      <span style="text-decoration: line-through;">${item.price} SEK</span> 
+      ${effectivePrice.toFixed(2)} SEK 
+      <span style="color: #28a745; font-weight: bold;">
+        (10% rabatt!)
+      </span>
+    `;
+  } else if (isMondayDiscount) {
+    // Only Monday discount
+    priceDisplay = `
+      <span style="text-decoration: line-through;">${item.price} SEK</span> 
+      ${effectivePrice.toFixed(2)} SEK 
+      <span style="color: #28a745; font-weight: bold;">
+        (Måndagsrabatt 10%! 🎉)
+      </span>
+    `;
+  } else if (hasVolumeDiscount) {
+    // Only volume discount
+    priceDisplay = `
+      <span style="text-decoration: line-through;">${item.price} SEK</span> 
+      ${effectivePrice.toFixed(2)} SEK 
+      <span style="color: #28a745; font-weight: bold;">
+        (10% rabatt!)
+      </span>
+    `;
+  } else {
+    // No discount
+    priceDisplay = `${item.price} SEK`;
+  }
   
   return `
-    
     <div class="cartItem">
       <div class="cartImageWrapper">
         <img src="${item.image}" alt="${item.alt}" class="cartItemImage" />
       </div>
       <div class="cartItemWrapper">
         <div class="cartItemDetails">
-          <h3>${item.name} </h3>
-          <h4 class="cartItemPrice">
-            ${hasDiscount ? `<span style="text-decoration: line-through;">${item.price} SEK</span> ${effectivePrice.toFixed(2)} SEK <span style="color: #28a745; font-weight: bold;">(10% rabatt!)</span>` : `${item.price} SEK`}
-          </h4>
+          <h3>${item.name}</h3>
+          <h4 class="cartItemPrice">${priceDisplay}</h4>
           <p class="cartItemCategory"><strong>Typ: </strong>${item.category}</p>
-
           <p class="cartItemQuantity"><span class="subHeadingCart">Antal:</span> ${item.amount}</p>
-          <p class="cartItemSum"> <strong>Summa: </strong>${itemSum.toFixed(2)} SEK</p>
+          <p class="cartItemSum"><strong>Summa: </strong>${itemSum.toFixed(2)} SEK</p>
           <div class="cartControls">
             <button class="cartDecrease" data-id="${item.id}">−</button>
             <label class="cartAmount">${item.amount}</label>
             <button class="cartIncrease" data-id="${item.id}">+</button>
           </div> 
         </div>
-
       </div>
     </div>
   `;
@@ -185,12 +223,29 @@ function printCart() {
   `;
 }
 
+
+
+
 // ===============================
 // Specielfunktion rabatt måndagar
 // ===============================
 
 const date = new Date(2026, 1, 2, 9, 0); // Måndag innan klockan 10
-console.log(date);
+
+function isMondayMorningDiscount() {
+  const now = new Date(2026, 1, 2, 9, 0);
+  const dayOfWeek = now.getDay(); // 0 = Sunday, 1 = Monday, etc.
+  const hour = now.getHours();
+  
+  return dayOfWeek === 1 && hour < 10; // Monday before 10 AM
+}
+
+function applyMondayDiscount(price) {
+  if (isMondayMorningDiscount()) {
+    return price * 0.9; // 10% off
+  }
+  return price;
+}
 
 // ============================================
 // Checkout Summary ==========================
@@ -205,38 +260,57 @@ function displayCheckoutSummary() {
     return;
   }
 
-  // -----------------------------
-  // Create summary of cart items 
-  // -----------------------------
+  const isMondayDiscount = isMondayMorningDiscount();
 
   const itemsHTML = cart.map(item => {
     const effectivePrice = getDiscountedPrice(item);
     const itemSum = effectivePrice * item.amount;
-    const hasDiscount = item.amount >= 10;
+    const hasVolumeDiscount = item.amount >= 10;
+    
+    let priceDisplay = '';
+    
+    if (isMondayDiscount && hasVolumeDiscount) {
+      priceDisplay = `
+        <span style="text-decoration: line-through;">${item.price} SEK</span> 
+        ${effectivePrice.toFixed(2)} SEK 
+        <span style="color: #28a745; font-size: 0.9em;">(10% rabatt)</span>
+      `;
+    } else if (isMondayDiscount) {
+      priceDisplay = `
+        <span style="text-decoration: line-through;">${item.price} SEK</span> 
+        ${effectivePrice.toFixed(2)} SEK 
+        <span style="color: #28a745; font-size: 0.9em;">(Måndagsrabatt)</span>
+      `;
+    } else if (hasVolumeDiscount) {
+      priceDisplay = `
+        <span style="text-decoration: line-through;">${item.price} SEK</span> 
+        ${effectivePrice.toFixed(2)} SEK
+      `;
+    } else {
+      priceDisplay = `${item.price} SEK`;
+    }
     
     return `
       <div class="checkoutItem">
         <p><strong>${item.name}</strong> x ${item.amount}</p>
-        <p>
-          ${hasDiscount ? 
-            `<span style="text-decoration: line-through;">${item.price} SEK</span> ${effectivePrice.toFixed(2)} SEK` : 
-            `${item.price} SEK`
-          }
-        </p>
+        <p>${priceDisplay}</p>
         <p>Summa: ${itemSum.toFixed(2)} SEK</p>
       </div>
     `;
   }).join('');
-
-  // Calculate totals //
 
   const subtotal = getCartTotal();
   const totalItems = getTotalItemCount();
   const shipping = calculateShipping(subtotal, totalItems);
   const total = subtotal + shipping;
 
+  const mondayBanner = isMondayDiscount ? 
+    '<p style="background-color: #d4edda; padding: 10px; border-radius: 5px; color: #155724; font-weight: bold; margin-bottom: 10px;">🎉 Måndagsrabatt aktiv! 10% på alla munkar innan kl 10:00!</p>' 
+    : '';
+
   checkoutSummary.innerHTML = `
     <h3>Ordersammanfattning</h3>
+    ${mondayBanner}
     ${itemsHTML}
     <div class="checkoutTotals">
       <p><strong>Delsumma:</strong> ${subtotal.toFixed(2)} SEK</p>
