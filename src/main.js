@@ -348,6 +348,40 @@ function printProducts() {
 function handleAddToCart(e) {
   const productId = Number(e.currentTarget.dataset.id);
   updateCartItem(productId, 1);
+  
+  // Show popup feedback
+  showAddedToCartPopup(e.currentTarget);
+}
+
+function showAddedToCartPopup(button) {
+  // Create popup element
+  const popup = document.createElement('div');
+  popup.className = 'addedToCartPopup';
+  popup.textContent = 'Tillagd i kundvagn!';
+  
+  // Position it relative to the button
+  const buttonRect = button.getBoundingClientRect();
+  const productCard = button.closest('.productCard');
+  productCard.appendChild(popup);
+  
+  // Position the popup
+  const buttonOffset = button.offsetTop;
+  popup.style.top = buttonOffset + 'px';
+  popup.style.left = '50%';
+  popup.style.transform = 'translateX(-50%) translateY(-10px)';
+  
+  // Trigger animation
+  setTimeout(() => {
+    popup.classList.add('show');
+  }, 10);
+  
+  // Remove popup after animation
+  setTimeout(() => {
+    popup.classList.remove('show');
+    setTimeout(() => {
+      popup.remove();
+    }, 300);
+  }, 1500);
 }
 
 function handleIncrease(e) {

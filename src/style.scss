@@ -147,11 +147,33 @@ button {
   background-color: rgb(255, 255, 255);
 }
 
+/* Add to Cart Popup */
+.addedToCartPopup {
+  position: absolute;
+  background-color: #10a87a;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 1000;
+  white-space: nowrap;
+}
+
+.addedToCartPopup.show {
+  opacity: 1;
+  transform: translateY(-40px);
+}
+
 .productCard {
   background-color: white;
   margin: 16px;
   border-radius: 16px;
- 
+  position: relative;
   padding: 16px;
   text-align: center;
 }
