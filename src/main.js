@@ -516,6 +516,23 @@ function validatePhoneNumberField() {
   return isValidPhoneNumber;
 }
 
+// Rabattkod-validering
+const discountCodeRegEx = /^(MUNK10)?$/; //Rabattkod:  MUNK10 (eller lämna fältet tomt)
+const discountCode = document.querySelector('#discount');
+
+function validateDiscountField() {
+  const inputFieldValue = discountCode.value;
+  const isValidDiscountCode = discountCodeRegEx.exec(inputFieldValue);
+  
+  if(isValidDiscountCode) {
+    discountCode.nextElementSibling.classList.add('hidden');
+  } else {
+    discountCode.nextElementSibling.classList.remove('hidden');
+  }
+  
+  return isValidDiscountCode;
+}
+
 // =======================================
 // Submit Button Control
 // =======================================
@@ -531,6 +548,7 @@ function checkAllFieldsValid() {
   const isValidDoorCode = validateDoorCodeField();
   const isValidEmail = validateEmailField();
   const isValidPhoneNumber = validatePhoneNumberField();
+  const isValidDiscountCode = validateDiscountField ();
 
   // Enable button only if ALL fields are valid
   if (isValidFirstName && isValidLastName && isValidStreetAddress && 
@@ -551,6 +569,7 @@ city.addEventListener('change', checkAllFieldsValid);
 doorCode.addEventListener('change', checkAllFieldsValid);
 emailField.addEventListener('change', checkAllFieldsValid);
 phoneNumber.addEventListener('change', checkAllFieldsValid);
+discountCode.addEventListener('change', checkAllFieldsValid);
 
 // =====================================
 // Växla mellan kort och faktura =======
