@@ -74,6 +74,7 @@ function updateCartItem(productId, change) {
   updateProductInput(productId);
   printCart();
   displayCheckoutSummary();
+  checkInvoiceEligibility();
 }
 // =============================================
 // Uppdaterar antalet i inputfältet
@@ -417,6 +418,10 @@ function attachProductEventListeners() {
   decreaseBtns.forEach(attachDecreaseListener);
 }
 
+
+
+
+
 // =======================================
 // Checkout Validation
 // =======================================
@@ -609,6 +614,50 @@ function validatePrivacy() {
 
   return isValidPrivacy;
 }
+
+// =======================================
+// Check Invoice Eligibility
+// =======================================
+function checkInvoiceEligibility() {
+  const subtotal = getCartTotal();
+  const invoiceRadioBtn = document.querySelector('input[type="radio"].invoice');
+  const invoiceLabel = document.querySelector('label[for="invoice"]');
+  
+  // You'll need to add this element in your HTML near the invoice option
+  const messageElement = document.querySelector('.invoice-disabled-message');
+  
+  if (subtotal >= 800) {
+    invoiceRadioBtn.disabled = true;
+    
+    if (invoiceRadioBtn.checked) {
+      cardRadioBtn.checked = true;
+      document.querySelector('#invoicePayment').classList.add('hidden');
+      document.querySelector('#cardPayment').classList.remove('hidden');
+    }
+    
+    if (invoiceLabel) {
+      invoiceLabel.style.opacity = '0.5';
+      invoiceLabel.style.cursor = 'not-allowed';
+    }
+    
+    if (messageElement) {
+      messageElement.textContent = 'Faktura är inte tillgänglig för ordrar över 800 SEK (exkl. frakt)';
+      messageElement.classList.add('show');
+    }
+  } else {
+    invoiceRadioBtn.disabled = false;
+    
+    if (invoiceLabel) {
+      invoiceLabel.style.opacity = '1';
+      invoiceLabel.style.cursor = 'pointer';
+    }
+    
+    if (messageElement) {
+      messageElement.classList.remove('show');
+    }
+  }
+}
+
 
 // =======================================
 // Submit Button Control

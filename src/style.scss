@@ -21,7 +21,6 @@ body {
   margin: 0;
   color: rgb(43, 43, 43);
   
- 
 }
 
 .mainNav {
@@ -32,8 +31,6 @@ body {
   padding: 20px;
   align-items: center;
   
-  
-
 }
 
 #menuBtn, #cartBtn {
@@ -386,6 +383,17 @@ BESTÄLLNINGSFORMULÄR
   display: flex;
   justify-content: space-between;
   gap: 20px;
+}
+
+.invoice-disabled-message {
+  color: rgb(255, 85, 85);
+  font-size: 0.9em;
+  margin-top: 5px;
+  display: none;
+}
+
+.invoice-disabled-message.show {
+  display: block;
 }
 
 .paymentOption {
