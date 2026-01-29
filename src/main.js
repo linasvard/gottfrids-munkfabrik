@@ -1041,7 +1041,7 @@ orderBtn.addEventListener('click', function(e) {
         <h3>Totalt: ${total.toFixed(2)} SEK</h3>
       </div>
       <div class="deliveryInfo">
-        <p><strong>📦 Beräknad leveranstid: 1-2 dagar</strong></p>
+        <p><strong>Beräknad leveranstid: 1-2 dagar</strong></p>
       </div>
     </div>
   `;
