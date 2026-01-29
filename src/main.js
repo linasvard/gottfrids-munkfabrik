@@ -712,7 +712,64 @@ function setupEventListeners() {
 }
 
 // ============================================
-// INITIALIZE
+// Clear Order and Form
+// ============================================
+const clearOrderBtn = document.querySelector('#clearOrderAndForm');
+clearOrderBtn.addEventListener('click', clearOrderAndForm);
+
+function clearOrderAndForm() {
+  // Clear the cart
+  cart.length = 0;
+  
+  // Update displays
+  printCart();
+  displayCheckoutSummary();
+  
+  // Update all product inputs
+  donutProducts.forEach(product => {
+    updateProductInput(product.id);
+  });
+  
+  // Clear all form fields
+  firstName.value = '';
+  lastName.value = '';
+  streetAddress.value = '';
+  postalCode.value = '';
+  city.value = '';
+  doorCode.value = '';
+  emailField.value = '';
+  phoneNumber.value = '';
+  discountCode.value = '';
+  socialNumber.value = '';
+  privacyConsent.checked = false;
+  
+  // Hide all error messages
+  document.querySelectorAll('.error').forEach(error => {
+    error.classList.add('hidden');
+  });
+  
+  // Disable the order button
+  orderBtn.setAttribute('disabled', 'true');
+  
+  // Reset payment method radio buttons if needed
+  if (cardRadioBtn) cardRadioBtn.checked = true;
+  if (invoiceRadioBtn) invoiceRadioBtn.checked = false;
+  
+  // Show card payment, hide invoice payment
+  document.querySelector('#cardPayment')?.classList.remove('hidden');
+  document.querySelector('#invoicePayment')?.classList.add('hidden');
+}
+
+
+// ============================================
+// Initialize
 // ============================================
 setupEventListeners();
 printProducts();
+
+// Set default payment method to card
+if (cardRadioBtn) {
+  cardRadioBtn.checked = true;
+  document.querySelector('#cardPayment')?.classList.remove('hidden');
+  document.querySelector('#invoicePayment')?.classList.add('hidden');
+}
