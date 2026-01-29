@@ -167,7 +167,7 @@
                 <div class="firstNameSection">
                   <label>
                     <span>Förnamn</span>
-                    <input type="text" id="firstname" autocomplete="given-name" required>
+                    <input type="text" id="firstname" placeholder="Ditt förnamn" autocomplete="given-name" required>
                     <span class="hidden error">Förnamnet måste ha minst två bokstäver</span>
                   </label>
                 </div>
@@ -175,7 +175,7 @@
                 <div class="lastNameSection">
                   <label class>
                     <span>Efternamn</span>
-                    <input type="text" id="lastname" autocomplete="given-name" required>
+                    <input type="text" id="lastname" placeholder="Ditt efternamn" autocomplete="given-name" required>
                     <span class="hidden error">Efternamn måste ha minst två bokstäver</span>
                   </label>
                 </div>
@@ -187,7 +187,7 @@
                 <div class="addressSection">
                   <label>
                     <span>Gatuadress</span>
-                    <input type="text" id="address" autocomplete="street-address" required>
+                    <input type="text" id="address" placeholder="ex. Husvägen 45" autocomplete="street-address" required>
                     <span class="hidden error">Skriv in giltig address</span>
                   </label>
                 </div>
@@ -195,7 +195,7 @@
                 <div class="postalCodeSection">
                   <label>
                     <span>Postnummer</span>
-                    <input type="text" id="postalnumber" autocomplete="postal-code" required>
+                    <input type="text" id="postalnumber" placeholder="ex. 123 45" autocomplete="postal-code" required>
                     <span class="hidden error">Skriv in giltigt postnummer</span>
                   </label>
                 </div>
@@ -207,7 +207,7 @@
                 <div class="citySection">
                   <label>
                     <span>Postort</span>
-                    <input type="text" id="city" autocomplete="address-level2" required>
+                    <input type="text" id="city" placeholder="ex. Västra Frölunda" autocomplete="address-level2" required>
                     <span class="hidden error">Skriv in giltig ort</span>
                 </label>
                 </div>
@@ -215,7 +215,7 @@
                 <div class="doorCodeSection">
                   <label>
                     <span>Ev. portkod<span class="notMandatoryField"> Frivilligt</span></span>
-                    <input type="text" id="doorcode" autocomplete="address-level3" required>
+                    <input type="text" id="doorcode" placeholder="ex. 1234" autocomplete="address-level3" required>
                     <span class="hidden error">Skriv in giltig portkod</span>
                   </label>
                 </div>
@@ -227,7 +227,7 @@
                 <div class="emailSection">
                   <label>
                     <span>E-post</span>
-                    <input type="email" id="email" autocomplete="email" required>
+                    <input type="email" id="email" placeholder="ex. din.email@mail.com" autocomplete="email" required>
                     <span class="hidden error">E-post har fel format</span>
                   </label>
                 </div>
@@ -235,7 +235,7 @@
                 <div class="phoneNumberSection">
                   <label>
                     <span>Telefonnummer</span>
-                    <input type="tel" id="phonenumber" autocomplete="tel" required>
+                    <input type="tel" id="phonenumber" placeholder="ex. 07XXXXXXXX" autocomplete="tel" required>
                     <span class="hidden error">Telefonnummer har fel format</span>
                   </label>
                 </div>
@@ -279,7 +279,14 @@
               <!-----Formulär för FAKTURA------>
 
               <div id="invoicePayment" class="hidden">
-                Betalning med faktura
+                <h3>Faktura</h2>
+                
+                <form id="invoice">
+                <label>
+                  <span>Personnummer <span class="socialNumber">(YYYYMMDD-XXXX)</span></span>
+                  <input type="text" name="socialnumber" placeholder="YYYYMMDD-XXXX" class="socialnumber">
+                </label>
+                </form>
               </div>
             </form>
             <div class="discountCodeSection">

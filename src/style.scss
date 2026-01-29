@@ -297,7 +297,6 @@ BESTÄLLNINGSFORMULÄR
 }
 
 
-
 .checkoutFormSection form {
   display: flex;
   flex-direction: column;
@@ -326,7 +325,7 @@ BESTÄLLNINGSFORMULÄR
   font-weight: 600;
 }
 
-.notMandatoryField {
+.notMandatoryField, .socialNumber {
   font-size: 0.8rem;
   color: grey;
   margin-inline: 6px;
