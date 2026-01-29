@@ -26,13 +26,13 @@ function getDiscountedPrice(item) {
   const volumeDiscountRate = 0.1; // 10%
   const mondayDiscountRate = 0.1; // 10%
   
-  let price = item.price;
+  // Start with base price (which includes weekend surge if applicable)
+  let price = getBasePrice(item);
   
   const isMondayDiscount = isMondayMorningDiscount();
   const hasVolumeDiscount = item.amount >= discountThreshold;
   
-  // Bara en discount mäjlig
-  // Båda rabatterna är densamma (10%), applicera bara en om båda är aktiva
+  // Apply discount (only one)
   if (isMondayDiscount || hasVolumeDiscount) {
     price = price * (1 - 0.1); // 10% off
   }
@@ -83,7 +83,12 @@ function updateCartItem(productId, change) {
   printCart();
   displayCheckoutSummary();
   checkInvoiceEligibility();
+  
+  // Reset
+  resetInactivityTimer();
 }
+
+
 // =============================================
 // Uppdaterar antalet i inputfältet
 // =============================================
@@ -102,6 +107,7 @@ function updateProductInput(productId) {
 
 function createCartItemHTML(item) {
   const isMondayDiscount = isMondayMorningDiscount();
+  const basePrice = getBasePrice(item); // This includes weekend surge
   const effectivePrice = getDiscountedPrice(item);
   const itemSum = effectivePrice * item.amount;
   const hasVolumeDiscount = item.amount >= 10;
@@ -111,7 +117,7 @@ function createCartItemHTML(item) {
   if (isMondayDiscount && hasVolumeDiscount) {
     // Both would apply, but customer only gets one
     priceDisplay = `
-      <span style="text-decoration: line-through;">${item.price} SEK</span> 
+      <span style="text-decoration: line-through;">${basePrice} SEK</span> 
       ${effectivePrice.toFixed(2)} SEK 
       <span style="color: #28a745; font-weight: bold;">
         (10% rabatt!)
@@ -120,24 +126,24 @@ function createCartItemHTML(item) {
   } else if (isMondayDiscount) {
     // Only Monday discount
     priceDisplay = `
-      <span style="text-decoration: line-through;">${item.price} SEK</span> 
+      <span style="text-decoration: line-through;">${basePrice} SEK</span> 
       ${effectivePrice.toFixed(2)} SEK 
       <span style="color: #28a745; font-weight: bold;">
-        (Måndagsrabatt 10%! 🎉)
+        (Måndagsrabatt 10%!)
       </span>
     `;
   } else if (hasVolumeDiscount) {
     // Only volume discount
     priceDisplay = `
-      <span style="text-decoration: line-through;">${item.price} SEK</span> 
+      <span style="text-decoration: line-through;">${basePrice} SEK</span> 
       ${effectivePrice.toFixed(2)} SEK 
       <span style="color: #28a745; font-weight: bold;">
         (10% rabatt!)
       </span>
     `;
   } else {
-    // No discount
-    priceDisplay = `${item.price} SEK`;
+    // No discount - just show the base price (with surge included)
+    priceDisplay = `${basePrice} SEK`;
   }
   
   return `
@@ -209,7 +215,7 @@ function printCart() {
   // TOTALSUMMA MED FRAKT
   const itemsRemaining = Math.max(0, 15 - totalItems);
   const shippingMessage = shipping === 0 
-    ? '<span">Fri frakt! 🎉</span>' 
+    ? '<span">Fri frakt! </span>' 
     : itemsRemaining > 0 
       ? `${shipping.toFixed(2)} SEK <span style="color: #666; font-size: 0.9em;">(Köp ${itemsRemaining} till för fri frakt!)</span>`
       : `${shipping.toFixed(2)} SEK`;
@@ -230,20 +236,51 @@ function printCart() {
 // Specielfunktion rabatt måndagar
 // ===============================
 
-const date = new Date(2026, 1, 2, 9, 0); // Måndag innan klockan 10
+const mondayDateTest = new Date(2026, 1, 2, 9, 0); // Måndag 3 feb 9.00
 
 function isMondayMorningDiscount() {
-  const now = new Date(2026, 1, 2, 9, 0);
-  const dayOfWeek = now.getDay(); // 0 = Sunday, 1 = Monday, etc.
+  const now = new Date();
+  const dayOfWeek = now.getDay(); 
   const hour = now.getHours();
   
-  return dayOfWeek === 1 && hour < 10; // Monday before 10 AM
+  return dayOfWeek === 1 && hour < 10; // Måndag före 10.00
 }
 
 function applyMondayDiscount(price) {
   if (isMondayMorningDiscount()) {
     return price * 0.9; // 10% off
   }
+  return price;
+}
+
+// ===============================
+// Helgpåslag gömt för kunden
+// ===============================
+
+const fridayDateTest = new Date(2026, 1, 6, 15, 0); // Fredag 6 feb 15.00
+
+function isWeekendSurge() {
+  const now = new Date(2026, 1, 6, 15, 0);
+  const dayOfWeek = now.getDay(2026, 1, 2, 1, 0); 
+  const hour = now.getHours();
+  
+  // Fredag (15:00) till måndag (03:00)
+  if (dayOfWeek === 5 && hour >= 15) return true; // Fredan from 15.00
+  if (dayOfWeek === 6) return true; // Hela lördagen
+  if (dayOfWeek === 0) return true; // Hela söndagen
+  if (dayOfWeek === 1 && hour < 3) return true; // Måndag före 15.00
+  
+  return false;
+}
+
+function getBasePrice(item) {
+  let price = item.price;
+  
+  // Lägg på helgpåslag (gömd från kunden)
+  if (isWeekendSurge()) {
+    price = Math.ceil(price * 1.15); // 15% ökning, avrunda upp till närmasr heltal
+  }
+  
   return price;
 }
 
@@ -263,6 +300,7 @@ function displayCheckoutSummary() {
   const isMondayDiscount = isMondayMorningDiscount();
 
   const itemsHTML = cart.map(item => {
+    const basePrice = getBasePrice(item); // Includes weekend surge
     const effectivePrice = getDiscountedPrice(item);
     const itemSum = effectivePrice * item.amount;
     const hasVolumeDiscount = item.amount >= 10;
@@ -271,23 +309,23 @@ function displayCheckoutSummary() {
     
     if (isMondayDiscount && hasVolumeDiscount) {
       priceDisplay = `
-        <span style="text-decoration: line-through;">${item.price} SEK</span> 
+        <span style="text-decoration: line-through;">${basePrice} SEK</span> 
         ${effectivePrice.toFixed(2)} SEK 
         <span style="color: #28a745; font-size: 0.9em;">(10% rabatt)</span>
       `;
     } else if (isMondayDiscount) {
       priceDisplay = `
-        <span style="text-decoration: line-through;">${item.price} SEK</span> 
+        <span style="text-decoration: line-through;">${basePrice} SEK</span> 
         ${effectivePrice.toFixed(2)} SEK 
         <span style="color: #28a745; font-size: 0.9em;">(Måndagsrabatt)</span>
       `;
     } else if (hasVolumeDiscount) {
       priceDisplay = `
-        <span style="text-decoration: line-through;">${item.price} SEK</span> 
+        <span style="text-decoration: line-through;">${basePrice} SEK</span> 
         ${effectivePrice.toFixed(2)} SEK
       `;
     } else {
-      priceDisplay = `${item.price} SEK`;
+      priceDisplay = `${basePrice} SEK`;
     }
     
     return `
@@ -305,7 +343,7 @@ function displayCheckoutSummary() {
   const total = subtotal + shipping;
 
   const mondayBanner = isMondayDiscount ? 
-    '<p style="background-color: #d4edda; padding: 10px; border-radius: 5px; color: #155724; font-weight: bold; margin-bottom: 10px;">🎉 Måndagsrabatt aktiv! 10% på alla munkar innan kl 10:00!</p>' 
+    '<p style="background-color: #d4edda; padding: 10px; border-radius: 5px; color: #155724; font-weight: bold; margin-bottom: 10px;"> Måndagsrabatt aktiv! 10% på alla munkar innan kl 10:00!</p>' 
     : '';
 
   checkoutSummary.innerHTML = `
@@ -314,7 +352,7 @@ function displayCheckoutSummary() {
     ${itemsHTML}
     <div class="checkoutTotals">
       <p><strong>Delsumma:</strong> ${subtotal.toFixed(2)} SEK</p>
-      <p><strong>Frakt:</strong> ${shipping === 0 ? 'Gratis! 🎉' : `${shipping.toFixed(2)} SEK`}</p>
+      <p><strong>Frakt:</strong> ${shipping === 0 ? 'Gratis!' : `${shipping.toFixed(2)} SEK`}</p>
       <h3>Totalt: ${total.toFixed(2)} SEK</h3>
     </div>
   `;
@@ -396,12 +434,14 @@ function resetSorting() {
 // ============================================
 function createProductCardHTML(product) {
   const amount = getCartAmount(product.id);
+  const displayPrice = getBasePrice(product); // Show weekend surge price
+  
   return `
     <div class="productCard">
       <img src="${product.image}" alt="${product.alt}" />
       <h2>${product.name}</h2>
       <p><span class="categoryText">${product.category}</span></p>
-      <p><span class="priceText">${product.price} SEK</span></p>
+      <p><span class="priceText">${displayPrice} SEK</span></p>
       <p>Betyg: <span class="ratingStars">${'★'.repeat(product.rating)}</span></p>
       <button class="addToCartBtn" data-id="${product.id}">Lägg i kundvagn</button>
       <p>
@@ -917,6 +957,54 @@ function clearOrderAndForm() {
   document.querySelector('#invoicePayment')?.classList.add('hidden');
 }
 
+// ============================================
+// Inaktivitet i 15 min - varukorg rensas
+// ============================================
+let inactivityTimer;
+const INACTIVITY_TIMEOUT = 5 * 60 * 1000; 
+
+function resetInactivityTimer() {
+  
+  clearTimeout(inactivityTimer);
+  
+  // startar bara om det finns saker i varukorg
+  if (cart.length > 0) {
+    inactivityTimer = setTimeout(() => {
+      clearCartDueToInactivity();
+    }, INACTIVITY_TIMEOUT);
+  }
+}
+
+function clearCartDueToInactivity() {
+  // Rensa varukorg
+  cart.length = 0;
+  
+  // Uppdatera varukorg
+  printCart();
+  displayCheckoutSummary();
+  
+  // Update all product inputs
+  donutProducts.forEach(product => {
+    updateProductInput(product.id);
+  });
+  
+  // Show timeout message in cart
+  cartSection.innerHTML = '<p class="emptyCart timeout-message">Du väntade för länge med att göra en beställning, varukorgen tömdes.</p>';
+  
+  // Also show in checkout summary if it exists
+  const checkoutSummary = document.querySelector('#checkoutSummary');
+  if (checkoutSummary) {
+    checkoutSummary.innerHTML = '<p class="timeout-message">Du väntade för länge, varukorgen tömdes.</p>';
+  }
+  
+  // Clear the timer
+  clearTimeout(inactivityTimer);
+}
+
+function stopInactivityTimer() {
+  clearTimeout(inactivityTimer);
+}
+
 
 // ============================================
 // Initialize
@@ -930,3 +1018,12 @@ if (cardRadioBtn) {
   document.querySelector('#cardPayment')?.classList.remove('hidden');
   document.querySelector('#invoicePayment')?.classList.add('hidden');
 }
+
+// Reset timer on any user interaction with the form
+document.addEventListener('click', resetInactivityTimer);
+document.addEventListener('keypress', resetInactivityTimer);
+document.addEventListener('mousemove', resetInactivityTimer);
+document.addEventListener('scroll', resetInactivityTimer);
+
+// Stop timer when order is submitted
+orderBtn.addEventListener('click', stopInactivityTimer);
