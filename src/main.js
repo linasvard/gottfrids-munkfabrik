@@ -1005,6 +1005,64 @@ function stopInactivityTimer() {
   clearTimeout(inactivityTimer);
 }
 
+// ============================================
+// Order Modal
+// ============================================
+const orderModal = document.querySelector('#orderModal');
+const closeModalBtn = document.querySelector('#closeModalBtn');
+const orderModalContent = document.querySelector('#orderModalContent');
+
+orderBtn.addEventListener('click', function(e) {
+  e.preventDefault();
+  
+  // Get order details
+  const subtotal = getCartTotal();
+  const totalItems = getTotalItemCount();
+  const shipping = calculateShipping(subtotal, totalItems);
+  const total = subtotal + shipping;
+  
+  // Build order summary HTML
+  const orderSummaryHTML = `
+    <div class="orderSummary">
+      <h3>Ordersammanfattning</h3>
+      ${cart.map(item => {
+        const effectivePrice = getDiscountedPrice(item);
+        const itemSum = effectivePrice * item.amount;
+        return `
+          <div class="orderItem">
+            <p><strong>${item.name}</strong> x ${item.amount}</p>
+            <p>${itemSum.toFixed(2)} SEK</p>
+          </div>
+        `;
+      }).join('')}
+      <div class="orderTotals">
+        <p><strong>Delsumma:</strong> ${subtotal.toFixed(2)} SEK</p>
+        <p><strong>Frakt:</strong> ${shipping === 0 ? 'Gratis!' : `${shipping.toFixed(2)} SEK`}</p>
+        <h3>Totalt: ${total.toFixed(2)} SEK</h3>
+      </div>
+      <div class="deliveryInfo">
+        <p><strong>📦 Beräknad leveranstid: 1-2 dagar</strong></p>
+      </div>
+    </div>
+  `;
+  
+  // Insert the order summary into the modal
+  orderModalContent.innerHTML = orderSummaryHTML;
+  
+  // Show the modal
+  orderModal.classList.remove('hidden');
+});
+
+closeModalBtn.addEventListener('click', function() {
+  orderModal.classList.add('hidden');
+});
+
+// Close modal when clicking outside the modal content
+orderModal.addEventListener('click', function(e) {
+  if (e.target === orderModal) {
+    orderModal.classList.add('hidden');
+  }
+});
 
 // ============================================
 // Initialize
