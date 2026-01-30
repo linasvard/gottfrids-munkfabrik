@@ -594,17 +594,17 @@ function stopInactivityTimer() { // stoppar om order lagts
 }
 
 // ============================================
-// Order Modal
+// Pop-up efter order
 // ============================================
 function showOrderModal() {
-  const { subtotal, shipping, total } = getOrderTotals();
-  
+  const { subtotal, shipping, total } = getOrderTotals(); // få det totala beloppet
+  // HTML-struktur
   const orderSummaryHTML = `
     <div class="orderSummary">
       <h3>Ordersammanfattning</h3>
-      ${cart.map(item => {
-        const effectivePrice = getDiscountedPrice(item);
-        const itemSum = effectivePrice * item.amount;
+      ${cart.map(item => { // loop
+        const effectivePrice = getDiscountedPrice(item);  // slut-pris efter ev. rabatt
+        const itemSum = effectivePrice * item.amount; // pris plus totalen
         return `
           <div class="orderItem">
             <p><strong>${item.name}</strong> x ${item.amount}</p>
@@ -623,15 +623,15 @@ function showOrderModal() {
     </div>
   `;
   
-  orderModalContent.innerHTML = orderSummaryHTML;
-  orderModal.classList.remove('hidden');
+  orderModalContent.innerHTML = orderSummaryHTML; // HTML till modalen
+  orderModal.classList.remove('hidden'); // visar modalen
 }
 
 // ============================================
-// Event Listeners Setup
+// 📢 Event listeners Setup 📢
 // ============================================
 function setupEventListeners() {
-  // Filter buttons
+  // Filtreringsknappar
   const filterButtons = {
     '#filterAllBtn': 'all',
     '#filterTraditionalBtn': 'Traditionell',
@@ -639,11 +639,11 @@ function setupEventListeners() {
     '#filterFilledBtn': 'Fylld'
   };
   
-  Object.entries(filterButtons).forEach(([selector, category]) => {
-    document.querySelector(selector)?.addEventListener('click', () => filterByCategory(category));
+  Object.entries(filterButtons).forEach(([selector, category]) => { // konvertera till array
+    document.querySelector(selector)?.addEventListener('click', () => filterByCategory(category)); 
   });
 
-  // Sort buttons
+  // Sorteringsknappar
   const sortButtons = {
     '#sortNameAZBtn': 'nameAZ',
     '#sortNameZABtn': 'nameZA',
@@ -655,60 +655,60 @@ function setupEventListeners() {
     '#sortCategoryZABtn': 'categoryZA'
   };
   
-  Object.entries(sortButtons).forEach(([selector, sortType]) => {
-    document.querySelector(selector)?.addEventListener('click', () => sortProducts(sortComparisons[sortType]));
+  Object.entries(sortButtons).forEach(([selector, sortType]) => { // konvertera till array
+    document.querySelector(selector)?.addEventListener('click', () => sortProducts(sortComparisons[sortType])); // leta upp sorteringsfunktion
   });
   
   document.querySelector('#resetSortBtn')?.addEventListener('click', resetSorting);
   
-  // Form validation
-  Object.values(formFields).forEach(field => {
+  // Formulär validering
+  Object.values(formFields).forEach(field => { // ta ut värdet, loopa och validera
     field?.addEventListener('change', checkAllFieldsValid);
   });
   
-  // Payment method toggle
-  cardRadioBtn?.addEventListener('change', toggleInvoiceOrCardPayment);
+  // Betalningssätt toggle
+  cardRadioBtn?.addEventListener('change', toggleInvoiceOrCardPayment); // visa och göm rätt formulär
   invoiceRadioBtn?.addEventListener('change', toggleInvoiceOrCardPayment);
   
-  // Clear order button
+  // Rensa order knapp
   document.querySelector('#clearOrderAndForm')?.addEventListener('click', clearOrderAndForm);
   
-  // Order submission
+  // Lägg beställning knapp
   orderBtn?.addEventListener('click', (e) => {
     e.preventDefault();
-    showOrderModal();
-    stopInactivityTimer();
+    showOrderModal(); // visa pop up efter order
+    stopInactivityTimer(); // stoppa timer
   });
   
-  // Modal close
-  closeModalBtn?.addEventListener('click', () => orderModal.classList.add('hidden'));
+  // Stäng pop-up
+  closeModalBtn?.addEventListener('click', () => orderModal.classList.add('hidden')); // vid tryck på X, pop-up göms
   orderModal?.addEventListener('click', (e) => {
     if (e.target === orderModal) {
-      orderModal.classList.add('hidden');
+      orderModal.classList.add('hidden'); // om man trycker utanför ruta, stängs
     }
   });
   
-  // Inactivity detection
+  // Inaktivitet 
   ['click', 'keypress', 'mousemove', 'scroll'].forEach(event => {
     document.addEventListener(event, resetInactivityTimer);
   });
 }
 
 // ============================================
-// Initialize
+// Init
 // ============================================
 function initialize() {
   setupEventListeners();
   printProducts();
   
-  // Set default payment method
+  // Set default betalssätt
   if (cardRadioBtn) {
     cardRadioBtn.checked = true;
-    cardPaymentSection?.classList.remove('hidden');
+    cardPaymentSection?.classList.remove('hidden'); // kort default
     invoicePaymentSection?.classList.add('hidden');
   }
   
-  // Disable order button initially
+  // Beställningsknapp inaktiverad, default
   orderBtn?.setAttribute('disabled', 'true');
 }
 
