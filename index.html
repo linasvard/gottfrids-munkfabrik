@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="sv">
   <head>
     
     <!--Google Fonts - Montserrat-->
@@ -9,42 +9,33 @@
     <!--End Google Fonts-->
     
     <meta charset="UTF-8" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍩</text></svg>">
+    <link rel="icon" href="./images/icon_donut.svg" type="image/svg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gottfrids munkfabrik</title>
   </head>
   <body>
     <header>
       <nav class ="mainNav">
-        <section class="menuBtn">
+        <div class="menuBtn">
           <button id="menuBtn"><img src="./images/menu_big.svg" alt="Meny ikon"></button>
-        </section>
-        <section class="logo">
+        </div>
+        <div class="logo">
           <h1>Gottfrids munkfabrik</h1>
-        </section>
-        <section class="cartNav">
+        </div>
+        <div class="cartNav">
           <button id="cartBtn"><img src="./images/cart.png" alt="Kundvagn"> 
-          <div id="cartCount">(0)</div></button>
-        </section>
+            <span id="cartCount">(0)</span>
+          </button>
+        </div>
         
       </nav>
       <div class="heroImageWrapper">
-        <section class="heroImage">
+        <div class="heroImage">
           <img src="./images/heroImage.jpg" alt="Bild på munkar">
-        </section>
+        </div>
       </div>
       
     </header>
-
-<!--
-* 'Alla' ska vara ifylld til en början
-* om man trycker på tradionella ska bara donuts med tradionella visas
-* om du byter kategori ska bara donuts i den kategorin visas
-* om du trycker på alla ska alla visas igen
-* Om du ska sortera på pris ska det fungera tillsammans med filterfunktionen    
-
--->
-
 
     <main>
       
@@ -55,16 +46,13 @@
           <h3> <img src = "./images/filter.png" alt="Filtrera produkterna baserat på kategorier" id="filterIcon">Filtrera</h3>
           <radio-group>
             <input type="radio" name="filter" id="filterAllBtn" checked>
-            <label for="filterAll">Alla</label> 
-
+            <label for="filterAllBtn">Alla</label> 
             <input type="radio" name="filter" id="filterTraditionalBtn">
-            <label for="filterTraditional">Traditionella</label>
-
+            <label for="filterTraditionalBtn">Traditionella</label>
             <input type="radio" name="filter" id="filterGlazedBtn">
-            <label for="filterGlazed">Glaserade</label>
-
+            <label for="filterGlazedBtn">Glaserade</label>
             <input type="radio" name="filter" id="filterFilledBtn">
-            <label for="filterFilled">Fyllda</label>
+            <label for="filterFilledBtn">Fyllda</label>
           </radio-group>
           
         </section>
@@ -73,70 +61,70 @@
         
           <h3><img src = "./images/sort.png" alt="Sortera produkterna" id="sortIcon">Sortera på</h3>
           
-          <!-------Sortera på NAMN-------->
+          <!------Sortera på NAMN-------->
 
-          <div class="radioGroup">
+          <radio-group>
             <span class="sortHeading">Namn:
             </span>
             <input type="radio" name="sort" id="sortNameAZBtn">
-            <label for="sortNameAZ">A-Z</label>  
-
+            <label for="sortNameAZBtn">A-Z</label>  
             <input type="radio" name="sort" id="sortNameZABtn">
-            <label for="sortNameZA">Z-A</label>
-          </div>
+            <label for="sortNameZABtn">Z-A</label>
+          </radio-group>
           
           
           <!-------Sortera på PRIS-------->
           
-          <div class="radioGroup">
+          <radio-group>
             <span class="sortHeading">Pris:</span>
             <input type="radio" name="sort" id="sortPriceLowToHighBtn">
-            <label for="sortPriceLowToHigh">↑ Lägst först</label>  
-
+            <label for="sortPriceLowToHighBtn">↑ Lägst först</label>  
             <input type="radio" name="sort" id="sortPriceHighToLowBtn">
-            <label for="sortPriceHighToLow">↓ Högst först</label>
-          </div>
+            <label for="sortPriceHighToLowBtn">↓ Högst först</label>
+          </radio-group>
           
 
-          <!-------Sortera på BETYG-------->
+          <!------Sortera på BETYG-------->
 
-          <div class="radioGroup">
-            <span class="sortHeading">Betyg (1-5):
-            </span>
+          <radio-group>
+            <span class="sortHeading">Betyg (1-5):</span>
             <input type="radio" name="sort" id="sortRatingLowToHighBtn">
-            <label for="sortRatingLowToHigh">↑ Lägst till högst</label>  
-
+            <label for="sortRatingLowToHighBtn">↑ Lägst till högst</label>  
             <input type="radio" name="sort" id="sortRatingHighToLowBtn">
-            <label for="sortRatingHighToLow">↓ Högst till lägst</label>
-          </div>
+            <label for="sortRatingHighToLowBtn">↓ Högst till lägst</label>
+          </radio-group>
 
     
 
-          <!-------Sortera på KATEGORI-------->
+          <!------Sortera på KATEGORI-------->
 
-          <div class="radioGroup">
+          <radio-group>
             <span class="sortHeading">Kategori:</span>
             <input type="radio" name="sort" id="sortCategoryAZBtn">
-            <label for="sortCategoryAZ">A-Z</label>
+            <label for="sortCategoryAZBtn">A-Z</label>
             <input type="radio" name="sort" id="sortCategoryZABtn">
-            <label for="sortCategoryZA">Z-A</label>
-          </div>
+            <label for="sortCategoryZABtn">Z-A</label>
+          </radio-group>
 
-          
+          <div id="resetSortSection">
+            <div class="resetSort">
+              <button id="resetSortBtn">Rensa sortering</button>
+            </div>
+          </div> 
 
         </section>
 
-        <section id="resetSortSection">
-          <div class="resetSort">
-            <button id="resetSortBtn">Rensa sortering</button>
-          </div>
-        </section>  
+         
       </div>  
       
+      <!---PRODUKTERNA---->
+
       <section id="productList">
         <!--Produkterna renderas här -->
       </section>
       
+      <!---VARUKORG---->
+
       <section class="cartSection">
         <h2>
           Varukorgen 🛒
@@ -149,6 +137,9 @@
         </section>
           
       </section>
+
+      <!---BESTÄLLNINGSFORMULÄR---->
+
       <section class="orderFormWrapper">
         <h2>Beställningsformulär</h2>
       
@@ -187,7 +178,7 @@
                 <div class="addressSection">
                   <label>
                     <span>Gatuadress</span>
-                    <input type="text" id="address" placeholder="ex. Husvägen 45" autocomplete="street-address" required>
+                    <input type="text" id="address" placeholder="ex. Husvägen 45" autocomplete="address-level1" required>
                     <span class="hidden error">Skriv in giltig address</span>
                   </label>
                 </div>
@@ -247,7 +238,10 @@
             </form>
             
           </div>
-          
+
+
+          <!---VAL AV BETALNING---->
+
           <section class="paymentInfoSection">
             <form id="paymentInfo">
               <div class="formHeading">
@@ -274,7 +268,7 @@
               <!----Formulär för KORT----->
               
               <div id="cardPayment" class="hidden">
-                <form id="cardPaymenForm">
+                <div id="cardPaymenForm">
                   <div id="cardPaymentFormWrapper">  
                     <div id="nameOnCardWrapper">
                       <span>Namn på kort</span>
@@ -298,21 +292,21 @@
                       </div>
                     </div>
                   </div>  
-                </form>
+                </div>
               </div>
 
               <!-----Formulär för FAKTURA------>
 
               <div id="invoicePayment" class="hidden">
-                <h3>Faktura</h2>
+                <h3>Faktura</h3>
                 
-                <form id="invoice">
+                <div id="invoice">
                 <label>
                   <span>Personnummer <span class="socialNumber">(YYYYMMDD-XXXX)</span></span>
                   <input type="text" id="socialnumber" name="socialnumber" placeholder="YYYYMMDD-XXXX" required>
                   <span class="hidden error">Ogiltigt format</span>
                 </label>
-                </form>
+                </div>
               </div>
             </form>
             
@@ -322,6 +316,8 @@
         
         </section>
         
+        <!---RABATTKODSFÄLT---->
+
         <section class="discountCodeWrapper">
           <div class="discountCodeSection">
               <label>
@@ -333,8 +329,10 @@
           </div>    
         </section>
 
+        <!---SUMMERING AV ORDER---->
+
         <section class="reviewOrderWrapper">
-          
+          <h3>Sammanfattning av order</h3>
           
           <div id="checkoutSummary">
             <!----Summering av varukorg renderas här----->
@@ -368,6 +366,8 @@
         </section>
       </section>
 
+    <!---POP-UP EFTER BESTÄLLNING---->  
+
     <div id="orderModal" class="modal hidden">
       <div class="modalContent">
         <h2>🎉 Tack för din beställning!</h2>
@@ -382,7 +382,7 @@
     </main>
     
     <footer>
-      FOOTER
+      <p>&copy; 2026 Gottfrids munkfabrik | Kontakt: info@gottfrids.se | Tel: 031-123 45 67</p> 
     </footer>
     
     <script type="module" src="/src/main.js"></script>

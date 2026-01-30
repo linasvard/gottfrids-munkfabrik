@@ -25,6 +25,9 @@ body {
   
 }
 
+/*
+Meny
+*/
 
 .mainNav {
   display: flex;
@@ -54,18 +57,12 @@ main {
 }
 
 header {
-  
   margin: 0 auto;
 }
 
 .mainNav img {
-  
   max-width: 40px;
-  
 }
-
-
-
 
 nav h1 {
   color: white;
@@ -73,6 +70,10 @@ nav h1 {
   margin: 10px 60px;
   text-align: center;
 }
+
+/*
+Hero image
+*/ 
 
 .heroImage {
   width: 100%;
@@ -95,6 +96,10 @@ nav h1 {
   margin-bottom: 30px;
   font-size: 1.5rem;
 }
+
+/*
+Filtrering och sortering
+*/
 
 .filterAndSortContainer {
   
@@ -124,8 +129,13 @@ nav h1 {
   margin: 12px 0;
 }
 
+#sortSection {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
 .sortHeading {
-  
   font-weight: bold;
 }
 
@@ -140,6 +150,11 @@ button {
   font-weight: 600;
   
 }
+
+/*
+Produktlista
+*/
+
 #productList {
   display: grid;
   grid-template-columns: 1fr;
@@ -321,6 +336,9 @@ BESTÄLLNINGSFORMULÄR
   border-radius: 16px;
   
 }
+.orderFormWrapper h2 {
+  padding: 0 24px;
+}
 .checkoutFormSection {
   padding: 24px;
   
@@ -454,6 +472,23 @@ label input[type="checkbox"] {
   flex-shrink: 0;
 }
 
+.discountCodeSection {
+  margin: 20px 0;
+  padding: 0 24px;
+}
+
+.discountCodeSection label {
+  display: block;
+}
+
+#discount {
+  width: 100%;
+  max-width: 250px;
+  padding: 4px;
+  border: 1px rgb(177, 177, 177) solid;
+  border-radius: 5px;
+}
+
 .mondayDiscountBanner {
   background-color: #d4edda; 
   padding: 10px; 
@@ -470,6 +505,10 @@ label input[type="checkbox"] {
   margin-top: -21px;
 }
 
+/*
+Knappar längst ner i formulär
+*/
+
 .orderOrCancel {
   display: flex;
   justify-content: space-between;
@@ -482,7 +521,9 @@ label input[type="checkbox"] {
   color: white;
   border-color: rgb(0, 0, 0);
 }
-
+/*
+Rensad varukorg meddelande
+*/
 .timeout-message {
   color: #dc3545;
   font-weight: bold;
@@ -494,9 +535,7 @@ label input[type="checkbox"] {
   border-radius: 5px;
 }
 
-/* ============================================
-   ORDER MODAL STYLING
-   ============================================ */
+/* POP-up */
 
 .modal {
   position: fixed;
@@ -620,11 +659,20 @@ label input[type="checkbox"] {
   background-color: rgb(230, 45, 83);
 }
 
+/*
+Footer
+*/
 
 footer {
-  
-  height: 200px;
+  text-align: center;
+  font-weight: 500;
+  color: white;
+  vertical-align: bottom;
+  padding: 20px;
+  margin-bottom: 50px;
 }
+
+
 
 @media (min-width: 800px) {
   #productList {
