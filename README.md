@@ -1,22 +1,81 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/FFO6Kf7w)
-# Inlämningsuppgift 1 i JavaScript intro
-Min readnme
-Se kurswebben för specifikation och kravlista.
 
-> [!CAUTION]
-> Deadlinen på denna uppgift är en s.k. "hård deadline". Efter deadline går det inte att pusha till repot.
+# Gottfrids munkfabrik
 
-## Att göra i repot
-- [ ] Öppna filen `vite.config.js` och byt ut `base`-värdet mot ditt repos adress.
-- [ ] Gå in på Settings-fliken i ditt repo och aktivera GitHub Pages. Välj "GitHub Actions" som alternativ.
-- [ ] Se till att adressen till din GitHub Pages finns på repots startsida (via kugghjulet).
+## Case
 
-Om "Pages"-actionet misslyckas första gången så borde det gå igenom efter att du gör en ny push. Alternativt kan du gå in på "Actions"-fliken och välja "Re-run failed jobs" efter att du har aktiverat GitHub Pages.
+> "Gottfrid Jästson är en kreativ och företagsam person i Snaskköping, som i många år har sålt munkar i butik. Tyvärr har han märkt av sjunkande försäljningssiffror på grund av allsköns "kurirer" som far runt på livsfarliga elsparkcyklar i staden. Det verkar som att ungdomarna inte längre orkar gå utanför dörren för att inhandla mat?!
 
-Om din CSS/bilder inte syns så har du förmodligen inte ändrat/skrivit fel adress i `vite.config.js`-filen.
+> Nåväl, Gottfrid misströstar inte mer än nödvändigt; en liten webbshop för munkar vore på sin plats - och just ditt företag, Webbyrån Justin Time AB, har blivit utvald som leverantör för att bygga den! Det vilar nu på dina axlar att Gottfrid inte går i konkurs." 
 
-GitHub Pages-cachen är också ganska "aggressiv"/beständig. Öppna "DevTools" i webbläsaren, klicka på "Network"-fliken och klicka sedan i "Disable cache". Håll DevTools uppe och ladda om sidan, så borde det släppa.
+----
+
+#### Skapad av
+
+- [@linasvard](https://github.com/linasvard)
+
+---
+### Beskrivning:
+Utifrån caset ovan har jag skapat en enkel hemsida med hjälp av Vanilla JavaScript där funktionerna ligger i fokus. I detta fall har det gjorts en enkel design för att kunna lära sig programmering. 
+## Demo 🍩
+
+Länk till hemsidan publicerad!
+https://medieinstitutet.github.io/fed25d-js-intro-inl-1-linasvard/ 
+
+---
+
+#### Nedan visas screenshots av hemsidan: ↓
 
 
-Photo by <a href="https://unsplash.com/@anastasiiachepinska?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Anastasiia Chepinska</a> on <a href="https://unsplash.com/photos/white-and-black-floral-round-decor-qZ6uvJHLHFc?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
-      
+## Screenshots & lighthouse-rapport
+
+### Desktop
+
+![screenshot av desktop-sidan](desktopdonut.png)
+
+_Screenshot_
+
+---
+![Desktop - Lighthouse-rapport](desktop_lighthouse.png)
+
+_Lighthouse-rapport av desktop_
+
+---
+
+### Mobil
+![mobilsidan - hero image och meny](mobildonut0-1.png)
+![mobilsidan - filtrering](mobildonut1-1.png)
+![mobilsidan - bild på produktkort](mobildonut2.png)
+![mobilsidan - varukorgen](mobildonut3.png)
+![mobilsidan - beställningformulär](mobildount4.png)
+![mobilsidan - sammanställning av varukorg](mobildonut5.png)
+
+_Screenshots_
+
+---
+![mobilsidan - lighthouse-rapport](mobil_lighthouse.png)
+
+_Lighthouse-rapport av mobil_
+
+---
+
+## Features 
+#### Bland annat:
+
+* Sorterings och filterfunktioner baserat på kategori, namn, pris och rating
+* Mobil och desktop-kompatibel
+* Toggle funktioner i betalningsformuläret
+* Pop-up vid beställning
+* Visuell feedback när kund lägger in i varukorg
+* Validering i beställningsformulär
+* Olika typer av rabatter och prispåslag baserat på tidpunkt och antal
+
+
+## Acknowledments
+
+Hade inte kunnat bygga denna hemsida med hjälp av bilder jag lånat från dessa:
+
+  
+- [Stockson](https://stokson.com.pl/en/products/donuts#tab-donuts-1-vanilla-donut) - __ALLA__ produktbilder 
+
+- [Unsplash: Anastasiia Chepinska](https://unsplash.com/photos/white-and-black-floral-round-decor-qZ6uvJHLHFc) - Hero image
+
