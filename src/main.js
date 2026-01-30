@@ -216,7 +216,7 @@ function updateProductInput(productId) { // Uppdaterar input under varje produkt
 }
 
 // ============================================
-// Cart Rendering
+// 🛒 RENDERING av produkt i varukorg 🛒
 // ============================================
 function createCartItemHTML(item) {
   const basePrice = getBasePrice(item);
@@ -235,7 +235,7 @@ function createCartItemHTML(item) {
           <h4 class="cartItemPrice">${priceDisplay}</h4>
           <p class="cartItemCategory"><strong>Typ: </strong>${item.category}</p>
           <p class="cartItemQuantity"><span class="subHeadingCart">Antal:</span> ${item.amount}</p>
-          <p class="cartItemSum"><strong>Summa: </strong>${itemSum.toFixed(2)} SEK</p>
+          <p class="cartItemSum"><strong>Summa: </strong>${itemSum.toFixed(2)} SEK</p> 
           <div class="cartControls">
             <button class="cartDecrease" data-id="${item.id}">−</button>
             <label class="cartAmount">${item.amount}</label>
@@ -247,23 +247,24 @@ function createCartItemHTML(item) {
   `;
 }
 
-function printCart() {
+function printCart() { // Varukorgen
   if (cart.length === 0) {
-    cartSection.innerHTML = '<p class="emptyCart">Varukorgen är tom.</p>';
+    cartSection.innerHTML = '<p class="emptyCart">Varukorgen är tom.</p>'; // om varukorgen är tom
     return;
   }
 
-  cartSection.innerHTML = cart.map(createCartItemHTML).join('');
+  cartSection.innerHTML = cart.map(createCartItemHTML).join(''); // skapar html för varje produkt, gör dem till en string
 
-  const { subtotal, totalItems, shipping, total } = getOrderTotals();
-  const itemsRemaining = Math.max(0, FREE_SHIPPING_THRESHOLD - totalItems);
+  const { subtotal, totalItems, shipping, total } = getOrderTotals(); // totalen
+  const itemsRemaining = Math.max(0, FREE_SHIPPING_THRESHOLD - totalItems); // antal produkter till fri frakt 
   
   const shippingMessage = shipping === 0 
-    ? '<span>Fri frakt!</span>' 
+    ? '<span>Fri frakt</span>' 
     : itemsRemaining > 0 
-      ? `${shipping.toFixed(2)} SEK <span style="color: #666; font-size: 0.9em;">(Köp ${itemsRemaining} till för fri frakt!)</span>`
+      ? `${shipping.toFixed(2)} SEK <span class="untilFreeShipping">(Köp ${itemsRemaining} till för fri frakt!)</span>`
       : `${shipping.toFixed(2)} SEK`;
 
+  // total section    
   cartSection.innerHTML += `
     <div class="cartTotal">
       <p><strong>Delsumma:</strong> ${subtotal.toFixed(2)} SEK</p>
@@ -274,35 +275,36 @@ function printCart() {
 }
 
 // ============================================
-// Cart Event Handlers
+// Evenlisteners för plus och minus knapp 
+// - VARUKORG 
 // ============================================
 cartSection.addEventListener('click', function (e) {
-  const btn = e.target.closest('button');
-  if (!btn) return;
+  const btn = e.target.closest('button'); // hitta knapp som klickats
+  if (!btn) return; // om inget klickats, avbryt
 
-  const id = Number(btn.dataset.id);
-  if (!id) return;
+  const id = Number(btn.dataset.id); // hitta id
+  if (!id) return; // hittar inget id, avbryt
 
-  if (btn.classList.contains('cartIncrease')) {
+  if (btn.classList.contains('cartIncrease')) { //om plus, öka
     updateCartItem(id, 1);
-  } else if (btn.classList.contains('cartDecrease')) {
+  } else if (btn.classList.contains('cartDecrease')) { // om minus, minska
     updateCartItem(id, -1);
   }
 });
 
 // ============================================
-// Checkout Summary
+// Checkout överblick
 // ============================================
-function displayCheckoutSummary() {
-  if (!checkoutSummary) return;
+function displayCheckoutSummary() { 
+  if (!checkoutSummary) return;  // om inget element finns, avbryt
   
   if (cart.length === 0) {
-    checkoutSummary.innerHTML = '<p>Varukorgen är tom.</p>';
+    checkoutSummary.innerHTML = '<p>Varukorgen är tom.</p>'; // om varukorg är tom
     return;
   }
 
-  const isMondayDiscount = isMondayMorningDiscount();
-
+  const isMondayDiscount = isMondayMorningDiscount(); // leta måndag rabatt
+// Summary av varukorg i checkout
   const itemsHTML = cart.map(item => {
     const basePrice = getBasePrice(item);
     const effectivePrice = getDiscountedPrice(item);
@@ -321,9 +323,9 @@ function displayCheckoutSummary() {
   const { subtotal, shipping, total } = getOrderTotals();
 
   const mondayBanner = isMondayDiscount ? 
-    '<p style="background-color: #d4edda; padding: 10px; border-radius: 5px; color: #155724; font-weight: bold; margin-bottom: 10px;">Måndagsrabatt aktiv! 10% på alla munkar innan kl 10:00!</p>' 
+    '<p class="mondayDiscountBanner">Måndagsrabatt aktiv! 10% på alla munkar innan kl 10:00!</p>' 
     : '';
-
+// summering i checkout
   checkoutSummary.innerHTML = `
     <h3>Ordersammanfattning</h3>
     ${mondayBanner}
@@ -337,7 +339,7 @@ function displayCheckoutSummary() {
 }
 
 // ============================================
-// Invoice Eligibility
+// Om faktura är möjlig
 // ============================================
 function checkInvoiceEligibility() {
   const subtotal = getCartTotal();
