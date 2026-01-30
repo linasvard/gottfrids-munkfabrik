@@ -344,24 +344,24 @@ function displayCheckoutSummary() {
 function checkInvoiceEligibility() {
   const subtotal = getCartTotal();
   const invoiceLabel = document.querySelector('label[for="invoice"]');
-  const messageElement = document.querySelector('.invoice-disabled-message');
+  const messageElement = document.querySelector('.invoiceDisabledMessage');
   
-  const isDisabled = subtotal >= INVOICE_MAX_SUBTOTAL;
+  const isDisabled = subtotal >= INVOICE_MAX_SUBTOTAL; // om knappen ska bli inaktiv
   
-  invoiceRadioBtn.disabled = isDisabled;
+  invoiceRadioBtn.disabled = isDisabled; // om villkor stämmer, disabled
   
-  if (isDisabled && invoiceRadioBtn.checked) {
+  if (isDisabled && invoiceRadioBtn.checked) { // switcha tillbaka om faktura va vald
     cardRadioBtn.checked = true;
-    invoicePaymentSection?.classList.add('hidden');
-    cardPaymentSection?.classList.remove('hidden');
+    invoicePaymentSection?.classList.add('hidden'); //gömmer faktura
+    cardPaymentSection?.classList.remove('hidden'); // visar kort
   }
   
   if (invoiceLabel) {
-    invoiceLabel.style.opacity = isDisabled ? '0.5' : '1';
-    invoiceLabel.style.cursor = isDisabled ? 'not-allowed' : 'pointer';
+    invoiceLabel.style.opacity = isDisabled ? '0.5' : '1'; // om inaktiv, utgråad, annars full opacitet
+    invoiceLabel.style.cursor = isDisabled ? 'not-allowed' : 'pointer'; // ej klickbar, klickbar
   }
   
-  if (messageElement) {
+  if (messageElement) { // visa och göm varning/meddelande
     if (isDisabled) {
       messageElement.textContent = 'Faktura är inte tillgänglig för ordrar över 800 SEK (exkl. frakt)';
       messageElement.classList.add('show');
@@ -372,27 +372,27 @@ function checkInvoiceEligibility() {
 }
 
 // ============================================
-// Filter Functions
+// Filter-funktioner
 // ============================================
 function filterByCategory(category) {
-  filteredDonuts = category === 'all' 
+  filteredDonuts = category === 'all' // om kategori = alla -> visa hela arrayen
     ? Array.from(donutProducts)
-    : donutProducts.filter(p => p.category === category);
+    : donutProducts.filter(p => p.category === category); // annars visa utefter kategori
   
   printProducts();
   resetSortRadios();
 }
 
 function resetSortRadios() {
-  document.querySelectorAll('#sortSection input[name="sort"]').forEach(radio => {
+  document.querySelectorAll('#sortSection input[name="sort"]').forEach(radio => { // sortering rensas när filtrering ändras
     radio.checked = false;
   });
 }
 
 // ============================================
-// Sort Functions
+// Sorteringsfunktioner
 // ============================================
-const sortComparisons = {
+const sortComparisons = { // jämföringsfunktioner baserat på namn, pris, rating och kategori
   nameAZ: (a, b) => a.name.localeCompare(b.name),
   nameZA: (a, b) => b.name.localeCompare(a.name),
   priceLowHigh: (a, b) => a.price - b.price,
@@ -403,24 +403,25 @@ const sortComparisons = {
   categoryZA: (a, b) => b.category.localeCompare(a.category)
 };
 
-function sortProducts(compareFn) {
-  filteredDonuts.sort(compareFn);
+function sortProducts(compareFn) { // sorterar produkterna
+  filteredDonuts.sort(compareFn); // sorteringsfunktion
   printProducts();
 }
 
-function resetSorting() {
+function resetSorting() { // resetar sortering
   filteredDonuts = Array.from(donutProducts);
   printProducts();
   resetSortRadios();
 }
 
 // ============================================
-// Product Rendering
+// 🍩 Rendering av donuts (productCard) 🍩
 // ============================================
 function createProductCardHTML(product) {
-  const amount = getCartAmount(product.id);
-  const displayPrice = getBasePrice(product);
+  const amount = getCartAmount(product.id); //antal
+  const displayPrice = getBasePrice(product); //pris
   
+  // HTML-strukturen av productCard
   return `
     <div class="productCard">
       <img src="${product.image}" alt="${product.alt}" />
@@ -438,73 +439,71 @@ function createProductCardHTML(product) {
   `;
 }
 
-function printProducts() {
+function printProducts() { // renderar produkterna på sidan
   products.innerHTML = filteredDonuts.map(createProductCardHTML).join('');
-  attachProductEventListeners();
+  attachProductEventListeners(); // gägg
 }
-
-function showAddedToCartPopup(button) {
+// pop up när man lägger till i varukorg
+function showAddedToCartPopup(button) { 
   const popup = document.createElement('div');
   popup.className = 'addedToCartPopup';
   popup.textContent = 'Tillagd i kundvagn!';
   
-  const productCard = button.closest('.productCard');
-  productCard.appendChild(popup);
+  // Lägger in pop-up
+  button.parentElement.insertBefore(popup, button);
   
-  const buttonOffset = button.offsetTop;
-  popup.style.top = buttonOffset + 'px';
-  popup.style.left = '50%';
-  popup.style.transform = 'translateX(-50%) translateY(-10px)';
-  
+  // Triggar animation
   setTimeout(() => popup.classList.add('show'), 10);
   
+  // ta bort
   setTimeout(() => {
     popup.classList.remove('show');
     setTimeout(() => popup.remove(), 300);
   }, 1500);
 }
-
+// interaktiva element med eventlisteners
 function attachProductEventListeners() {
-  products.querySelectorAll('.addToCartBtn').forEach(btn => {
+  products.querySelectorAll('.addToCartBtn').forEach(btn => { // hitta add to cart buttons, loopa igenom 
     btn.addEventListener('click', (e) => {
       const productId = Number(e.currentTarget.dataset.id);
-      updateCartItem(productId, 1);
-      showAddedToCartPopup(e.currentTarget);
+      updateCartItem(productId, 1); // lägger till 1
+      showAddedToCartPopup(e.currentTarget); // pop-up visas
     });
   });
 
-  products.querySelectorAll('.increase').forEach(btn => {
-    btn.addEventListener('click', (e) => {
+  products.querySelectorAll('.increase').forEach(btn => { // hitta add plus button
+    btn.addEventListener('click', (e) => { // click-event
       const productId = Number(e.currentTarget.dataset.id);
-      updateCartItem(productId, 1);
+      updateCartItem(productId, 1); // lägger till 1
+      showAddedToCartPopup(e.currentTarget); // pop up visas
     });
   });
 
-  products.querySelectorAll('.decrease').forEach(btn => {
-    btn.addEventListener('click', (e) => {
+  products.querySelectorAll('.decrease').forEach(btn => { // hitta minus button
+    btn.addEventListener('click', (e) => { // click-event
       const productId = Number(e.currentTarget.dataset.id);
-      updateCartItem(productId, -1);
+      updateCartItem(productId, -1); // ta bort 1
     });
   });
 }
 
 // ============================================
-// Validation Functions
+// Valideringsfunktioner
 // ============================================
 function validateField(field, regex) {
-  const isValid = regex.test(field.value);
-  field.nextElementSibling?.classList.toggle('hidden', isValid);
-  return isValid;
+  const isValid = regex.test(field.value); // testa input värdet med regex villkor
+  field.nextElementSibling?.classList.toggle('hidden', isValid); // visar eller tar bort error meddelande
+  return isValid; // returnera true eller false
 }
 
 function validatePrivacy() {
-  const isValid = formFields.privacyConsent.checked;
-  formFields.privacyConsent.nextElementSibling?.classList.toggle('hidden', isValid);
-  return isValid;
+  const isValid = formFields.privacyConsent.checked; // kolla om checkboc är ifylld
+  formFields.privacyConsent.nextElementSibling?.classList.toggle('hidden', isValid); // visa eller dölj error
+  return isValid; // returnera true eller false
 }
 
-function checkAllFieldsValid() {
-  const validations = [
+function checkAllFieldsValid() { // kolla om all validering e okej 
+  const validations = [ // kolla individuellt
     validateField(formFields.firstName, validationRules.firstName),
     validateField(formFields.lastName, validationRules.lastName),
     validateField(formFields.streetAddress, validationRules.streetAddress),
@@ -518,21 +517,21 @@ function checkAllFieldsValid() {
     validatePrivacy()
   ];
 
-  const allValid = validations.every(v => v);
-  orderBtn.toggleAttribute('disabled', !allValid);
+  const allValid = validations.every(v => v); // om ovan är 100% true, returnerar denna true
+  orderBtn.toggleAttribute('disabled', !allValid); // enable/disable
 }
 
 // ============================================
-// Payment Method Toggle
+// Byta mellan kort och faktura
 // ============================================
 function toggleInvoiceOrCardPayment(e) {
   const isInvoice = e.target.value === 'invoice';
-  invoicePaymentSection?.classList.toggle('hidden', !isInvoice);
-  cardPaymentSection?.classList.toggle('hidden', isInvoice);
+  invoicePaymentSection?.classList.toggle('hidden', !isInvoice); // visa faktura göm kort
+  cardPaymentSection?.classList.toggle('hidden', isInvoice); // visa kort göm faktura
 }
 
 // ============================================
-// Clear Order and Form
+// Rensa order och formulär
 // ============================================
 function clearOrderAndForm() {
   cart.length = 0;
