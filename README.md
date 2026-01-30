@@ -28,6 +28,8 @@ https://medieinstitutet.github.io/fed25d-js-intro-inl-1-linasvard/
 
 ## Screenshots & lighthouse-rapport
 
+HTML-fil har även validerats med hjälp av [The W3C Markup Validation Service](https://validator.w3.org/) utan error.
+
 ### Desktop
 
 ![screenshot av desktop-sidan](desktopdonut.png)
