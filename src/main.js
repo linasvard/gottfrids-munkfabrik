@@ -11,7 +11,7 @@ const FREE_SHIPPING_THRESHOLD = 15;
 const BASE_SHIPPING = 25; 
 const SHIPPING_PERCENTAGE = 0.1;
 const INVOICE_MAX_SUBTOTAL = 800;
-const INACTIVITY_TIMEOUT = 5 * 60 * 1000;
+const INACTIVITY_TIMEOUT = 15 * 60 * 1000;
 const MONDAY_DISCOUNT_END_HOUR = 10;
 const WEEKEND_FRIDAY_START_HOUR = 15;
 const WEEKEND_MONDAY_END_HOUR = 3;
@@ -533,30 +533,30 @@ function toggleInvoiceOrCardPayment(e) {
 // ============================================
 // Rensa order och formulär
 // ============================================
-function clearOrderAndForm() {
+function clearOrderAndForm() { // tömmer varukorg
   cart.length = 0;
   
-  printCart();
-  displayCheckoutSummary();
+  printCart(); // uppdaterar rendering
+  displayCheckoutSummary(); // och dess sammanfattning
   
-  donutProducts.forEach(product => updateProductInput(product.id));
+  donutProducts.forEach(product => updateProductInput(product.id)); // reseta till 0
   
-  // Clear form fields
+  // Rensa formulär
   Object.values(formFields).forEach(field => {
     if (field.type === 'checkbox') {
-      field.checked = false;
+      field.checked = false; // uncheck
     } else {
-      field.value = '';
+      field.value = ''; // töm värdet
     }
   });
   
-  document.querySelectorAll('.error').forEach(error => {
+  document.querySelectorAll('.error').forEach(error => { // göm error meddelanden
     error.classList.add('hidden');
   });
   
-  orderBtn.setAttribute('disabled', 'true');
+  orderBtn.setAttribute('disabled', 'true'); // inaktivera order knapp
   
-  if (cardRadioBtn) cardRadioBtn.checked = true;
+  if (cardRadioBtn) cardRadioBtn.checked = true; // gå tillbaka till kortbetalning, first state
   if (invoiceRadioBtn) invoiceRadioBtn.checked = false;
   
   cardPaymentSection?.classList.remove('hidden');
@@ -564,12 +564,12 @@ function clearOrderAndForm() {
 }
 
 // ============================================
-// Inactivity Timer
+// ⏰ Timer för inaktivitet ⏰
 // ============================================
 function resetInactivityTimer() {
   clearTimeout(inactivityTimer);
   
-  if (cart.length > 0) {
+  if (cart.length > 0) { // startar om varor ligger i korgen
     inactivityTimer = setTimeout(() => {
       cart.length = 0;
       
@@ -578,18 +578,18 @@ function resetInactivityTimer() {
       
       donutProducts.forEach(product => updateProductInput(product.id));
       
-      cartSection.innerHTML = '<p class="emptyCart timeout-message">Du väntade för länge med att göra en beställning, varukorgen tömdes.</p>';
+      cartSection.innerHTML = '<p class="emptyCart timeout-message">Du väntade för länge med att göra en beställning, varukorgen tömdes.</p>'; // visas i varukorg
       
       if (checkoutSummary) {
-        checkoutSummary.innerHTML = '<p class="timeout-message">Du väntade för länge, varukorgen tömdes.</p>';
+        checkoutSummary.innerHTML = '<p class="timeout-message">Du väntade för länge, varukorgen tömdes.</p>'; // visas i checkout
       }
       
-      clearTimeout(inactivityTimer);
+      clearTimeout(inactivityTimer); // rensa timer
     }, INACTIVITY_TIMEOUT);
   }
 }
 
-function stopInactivityTimer() {
+function stopInactivityTimer() { // stoppar om order lagts
   clearTimeout(inactivityTimer);
 }
 
