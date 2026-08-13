@@ -7,13 +7,12 @@
 
 > Nåväl, Gottfrid misströstar inte mer än nödvändigt; en liten webbshop för munkar vore på sin plats - och just ditt företag, Webbyrån Justin Time AB, har blivit utvald som leverantör för att bygga den! Det vilar nu på dina axlar att Gottfrid inte går i konkurs." 
 
-----
 
 #### Skapad av [@linasvard](https://github.com/linasvard)
 
 ---
 ### Beskrivning:
-Utifrån caset ovan har jag skapat en enkel hemsida med hjälp av Vanilla JavaScript där funktionerna ligger i fokus. I detta fall har det gjorts en enkel design för att kunna lära sig programmering. 
+Utifrån caset ovan har jag skapat en enkel responsiv hemsida med hjälp av Vanilla JavaScript där funktionerna ligger i fokus. I detta fall har det gjorts en enkel design för att kunna lära sig programmering. 
 
 ## 🍩 Hemsidan 
 
