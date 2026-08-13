@@ -9,41 +9,31 @@
 
 ----
 
-#### Skapad av
-
-- [@linasvard](https://github.com/linasvard)
+#### Skapad av [@linasvard](https://github.com/linasvard)
 
 ---
 ### Beskrivning:
 Utifrån caset ovan har jag skapat en enkel hemsida med hjälp av Vanilla JavaScript där funktionerna ligger i fokus. I detta fall har det gjorts en enkel design för att kunna lära sig programmering. 
-## Demo 🍩
 
-Länk till hemsidan publicerad!
-https://medieinstitutet.github.io/fed25d-js-intro-inl-1-linasvard/ 
+## 🍩 Hemsidan 
 
----
+### Demo
 
-#### Nedan visas screenshots av hemsidan: ↓
+[Live-demo 🔗](https://linasvard.github.io/gottfrids-munkfabrik/)
+
+![Demo av hemsidan](readme/munk-gif-comp.gif)
+
+___
+
+### Screenshots
 
 
-## Screenshots & lighthouse-rapport
-
-HTML-fil har även validerats med hjälp av [The W3C Markup Validation Service](https://validator.w3.org/) utan error.
-
-### Desktop
 
 ![screenshot av desktop-sidan](readme/desktopdonut.png)
 
-_Screenshot_
+*Desktop*
 
----
-![Desktop - Lighthouse-rapport](readme/desktop_lighthouse.png)
 
-_Lighthouse-rapport av desktop_
-
----
-
-### Mobil
 ![mobilsidan - hero image och meny](readme/mobildonut0-1.png)
 ![mobilsidan - filtrering](readme/mobildonut1-1.png)
 ![mobilsidan - bild på produktkort](readme/mobildonut2.png)
@@ -51,14 +41,18 @@ _Lighthouse-rapport av desktop_
 ![mobilsidan - beställningformulär](readme/mobildount4.png)
 ![mobilsidan - sammanställning av varukorg](readme/mobildonut5.png)
 
-_Screenshots_
+*Mobil*
+___
 
----
+### Lighthouse-rapport
+
 ![mobilsidan - lighthouse-rapport](readme/mobil_lighthouse.png)
 
-_Lighthouse-rapport av mobil_
+*Mobil*
 
----
+![Desktop - Lighthouse-rapport](readme/desktop_lighthouse.png)
+
+*Desktop*
 
 ## Features 
 #### Bland annat:
