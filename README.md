@@ -32,29 +32,29 @@ HTML-fil har även validerats med hjälp av [The W3C Markup Validation Service](
 
 ### Desktop
 
-![screenshot av desktop-sidan](desktopdonut.png)
+![screenshot av desktop-sidan](readme/desktopdonut.png)
 
 _Screenshot_
 
 ---
-![Desktop - Lighthouse-rapport](desktop_lighthouse.png)
+![Desktop - Lighthouse-rapport](readme/desktop_lighthouse.png)
 
 _Lighthouse-rapport av desktop_
 
 ---
 
 ### Mobil
-![mobilsidan - hero image och meny](mobildonut0-1.png)
-![mobilsidan - filtrering](mobildonut1-1.png)
-![mobilsidan - bild på produktkort](mobildonut2.png)
-![mobilsidan - varukorgen](mobildonut3.png)
-![mobilsidan - beställningformulär](mobildount4.png)
-![mobilsidan - sammanställning av varukorg](mobildonut5.png)
+![mobilsidan - hero image och meny](readme/mobildonut0-1.png)
+![mobilsidan - filtrering](readme/mobildonut1-1.png)
+![mobilsidan - bild på produktkort](readme/mobildonut2.png)
+![mobilsidan - varukorgen](readme/mobildonut3.png)
+![mobilsidan - beställningformulär](readme/mobildount4.png)
+![mobilsidan - sammanställning av varukorg](readme/mobildonut5.png)
 
 _Screenshots_
 
 ---
-![mobilsidan - lighthouse-rapport](mobil_lighthouse.png)
+![mobilsidan - lighthouse-rapport](readme/mobil_lighthouse.png)
 
 _Lighthouse-rapport av mobil_
 
