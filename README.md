@@ -1,5 +1,5 @@
 
-# Gottfrids munkfabrik
+# 🍩 Gottfrids munkfabrik
 
 ## Case
 
@@ -14,7 +14,7 @@
 ### Beskrivning:
 Utifrån caset ovan har jag skapat en enkel responsiv hemsida med hjälp av Vanilla JavaScript där funktionerna ligger i fokus. I detta fall har det gjorts en enkel design för att kunna lära sig programmering. 
 
-## 🍩 Hemsidan 
+## Hemsidan 
 
 ### Demo
 
